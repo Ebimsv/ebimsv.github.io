@@ -16,6 +16,7 @@ interface Props {
   socialImage?: string;
   socialImageAlt?: string;
   indexable?: boolean;
+  article?: { author: string; publishedAt?: string; updatedAt?: string };
 }
 
 const {
@@ -32,6 +33,12 @@ const {
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="color-scheme" content="light dark" />
     <ThemeInitialization />
+    <link
+      rel="alternate"
+      href="/rss.xml"
+      type="application/rss+xml"
+      title={`${site.name} — Writing`}
+    />
     <link rel="icon" href="/icons/favicon.svg" type="image/svg+xml" />
     <SEOHead language={language} {...metadata} />
   </head>

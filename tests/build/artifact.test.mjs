@@ -6,6 +6,14 @@ import test from "node:test";
 import { fileURLToPath, URL } from "node:url";
 import { gzipSync } from "node:zlib";
 import { parse } from "parse5";
+import { readWriting } from "../../scripts/writing-files.ts";
+import {
+  archivePageSize,
+  articlePath,
+  categoryPath,
+  seriesPath,
+  tagPath,
+} from "../../src/lib/writing/catalog.ts";
 
 const output = new URL("../../dist/", import.meta.url);
 const registry = JSON.parse(
@@ -30,7 +38,47 @@ const expectedPages = [
   "/research/",
   "/teaching/",
   "/cv/",
+  "/writing/",
+  "/writing/series/",
+  "/writing/archive/",
 ];
+
+const contentRoot = fileURLToPath(
+  new URL("../../src/content/", import.meta.url),
+);
+const { articles, series } = readWriting(contentRoot);
+const approved = articles
+  .map(({ data }) => data)
+  .filter(({ status }) => status !== "draft");
+const published = approved.filter(({ status }) => status === "published");
+const articleByPath = new Map(
+  approved.map((entry) => [articlePath(entry.slug), entry]),
+);
+expectedPages.push(...articleByPath.keys());
+expectedPages.push(
+  ...new Set(
+    published.flatMap(({ category, tags }) => [
+      categoryPath(category),
+      ...tags.map(tagPath),
+    ]),
+  ),
+);
+expectedPages.push(
+  ...series
+    .filter(
+      ({ data }) =>
+        data.status === "published" &&
+        published.some(({ seriesId }) => seriesId === data.id),
+    )
+    .map(({ data }) => seriesPath(data.slug)),
+);
+for (
+  let page = 2;
+  page <= Math.ceil(published.length / archivePageSize);
+  page++
+) {
+  expectedPages.push(`/writing/archive/page/${page}/`);
+}
 
 function* descendants(node) {
   yield node;
@@ -96,7 +144,7 @@ test("all expected pages are static and unindexable, with unique metadata and se
         elements.find((node) => node.tagName === "html"),
         "lang",
       ),
-      "en",
+      articleByPath.get(path)?.language ?? "en",
       path,
     );
     assert.ok(
@@ -113,7 +161,10 @@ test("all expected pages are static and unindexable, with unique metadata and se
         "content",
       );
     assert.match(metadata("robots"), /\bnoindex\b/, path);
-    const canonical = new URL(path, origin).href;
+    const canonical = new URL(
+      articleByPath.get(path)?.canonicalUrl ?? path,
+      origin,
+    ).href;
     assert.equal(
       attribute(
         elements.find((node) => attribute(node, "rel") === "canonical"),
@@ -250,7 +301,7 @@ test("in-site links, deep fragments, image and font assets resolve from every pa
     }
   }
   const responsive = [...assets].filter((asset) =>
-    /\.(?:avif|webp)$/.test(asset),
+    /\/portrait\.[^/]+\.(?:avif|webp)$/.test(asset),
   );
   assert.ok(responsive.some((asset) => asset.endsWith(".avif")));
   assert.ok(responsive.some((asset) => asset.endsWith(".webp")));

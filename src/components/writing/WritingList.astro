@@ -1,0 +1,85 @@
+---
+import { articleDate, taxonomy } from "../../lib/writing/writing";
+import type { NativeArticle } from "../../lib/writing/writing";
+import { categoryPath, tagPath } from "../../lib/writing/catalog";
+
+interface Props {
+  articles: NativeArticle[];
+}
+const { articles } = Astro.props;
+---
+
+<ol class="writing-list">
+  {articles.map(({ data, href, readingMinutes, series }) => {
+    const category = taxonomy.categories.find(({ id }) => id === data.category);
+    return (
+      <li lang={data.language} dir={data.language === "fa" ? "rtl" : "ltr"}>
+        <p class="metadata row-meta">
+          {data.publishedAt && (
+            <time datetime={data.publishedAt}>
+              {articleDate(data.publishedAt)}
+            </time>
+          )}
+          <span>{readingMinutes} min read</span>
+          {series && (
+            <span>
+              {series.title} · {String(data.seriesOrder).padStart(2, "0")}
+            </span>
+          )}
+        </p>
+        <h3>
+          <a class="heading-link" href={href}>
+            {data.title}
+          </a>
+        </h3>
+        <p>{data.excerpt ?? data.description}</p>
+        <ul class="taxonomy-links">
+          {category && (
+            <li>
+              <a href={categoryPath(category.id)}>{category.label}</a>
+            </li>
+          )}
+          {taxonomy.tags
+            .filter(({ id }) => data.tags.includes(id))
+            .map(({ id, label }) => (
+              <li>
+                <a href={tagPath(id)}>{label}</a>
+              </li>
+            ))}
+        </ul>
+      </li>
+    );
+  })}
+</ol>
+
+<style>
+  .writing-list {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+  }
+  .writing-list > li {
+    display: grid;
+    gap: var(--space-2);
+    padding-block: var(--space-4);
+  }
+  .writing-list > li + li {
+    border-block-start: var(--border-style) var(--border);
+  }
+  h3 {
+    font-size: clamp(1.25rem, 1.12rem + 0.55vw, 1.65rem);
+  }
+  .row-meta,
+  .taxonomy-links {
+    display: flex;
+    align-items: baseline;
+    flex-wrap: wrap;
+    gap: var(--space-1) var(--space-4);
+  }
+  .taxonomy-links {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    font-size: var(--size-small);
+  }
+</style>

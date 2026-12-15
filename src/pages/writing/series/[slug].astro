@@ -1,0 +1,38 @@
+---
+import type { InferGetStaticPropsType } from "astro";
+import PageLayout from "../../../layouts/PageLayout.astro";
+import PageHeading from "../../../components/portfolio/PageHeading.astro";
+import PortfolioSection from "../../../components/portfolio/PortfolioSection.astro";
+import WritingList from "../../../components/writing/WritingList.astro";
+import CoverImage from "../../../components/writing/CoverImage.astro";
+import { getWriting } from "../../../lib/writing/writing";
+import { profile } from "../../../data/profile";
+import "../../../styles/writing.css";
+export async function getStaticPaths() {
+  const { collections } = await getWriting();
+  return collections.map((series) => ({
+    params: { slug: series.data.slug },
+    props: { series },
+  }));
+}
+type Props = InferGetStaticPropsType<typeof getStaticPaths>;
+const { series } = Astro.props;
+const { title, description, coverImage } = series.data;
+---
+
+<PageLayout title={`${title} | Series | ${profile.name}`} {description}>
+  <PageHeading
+    {title}
+    {description}
+    parent={{ label: "Series", href: "/writing/series/" }}
+  >
+    <p class="metadata">
+      {series.articles.length}{" "}
+      {series.articles.length === 1 ? "article" : "articles"}
+    </p>
+  </PageHeading>
+  {coverImage && <CoverImage filePath={series.filePath} cover={coverImage} />}
+  <PortfolioSection id="installments" title="In reading order">
+    <WritingList articles={series.articles} />
+  </PortfolioSection>
+</PageLayout>

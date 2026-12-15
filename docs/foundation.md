@@ -20,22 +20,9 @@ Theme choices are System, Light, and Dark. An early inline script restores an ex
 
 ## Content model
 
-`src/content.config.ts` maps Writing, Series, Projects, and Research to Markdown loaders with schemas in `src/data/content-schema.ts`. Projects and Research contain public records. Writing and Series are reserved for Phase 4. Writing supports English and Persian language, explicit publication state, dates, Series order, cover, taxonomy, SEO overrides and provenance URLs. `BaseLayout` selects RTL for Persian documents. Article indexes and navigation will query the collection only in the publishing phase.
+`src/content.config.ts` maps Writing, Series, Projects, and Research to Markdown loaders. Projects and Research contain public records. The [portfolio guide](portfolio.md) describes their sources and validation.
 
-The [portfolio guide](portfolio.md) describes the existing sources of truth and build-time validation. Series referential integrity and order uniqueness, tag validation, reading metrics, RSS, Pagefind, KaTeX and Mermaid are Phase 4 work. Install MDX only when an interactive article component needs it, and treat it as trusted source code.
-
-## Local authoring roadmap for Phase 4
-
-| Proposed command        | Contract                                                                                                                                                                                |
-| ----------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `npm run post:new`      | Scaffold one Markdown article and its media directory in a private authoring workspace. Require a unique stable ID and slug.                                                            |
-| `npm run post:list`     | List local entries and statuses and show blockers for release.                                                                                                                          |
-| `npm run post:validate` | Check schema, language, media, dates, taxonomy, and Series references.                                                                                                                  |
-| `npm run post:publish`  | After explicit local confirmation, stage reviewed publication content into a working copy as ordinary uncommitted files. Git commit, push, and deploy remain separate explicit actions. |
-| `npm run series:new`    | Scaffold a series definition with stable slug.                                                                                                                                          |
-| `npm run content:check` | Check duplicate IDs/slugs, Series integrity, public output and absence of draft content.                                                                                                |
-
-Maintain private drafts and original media outside this checkout, such as an unshared local directory or a private repository with restricted access and backups. Excluding drafts from the Astro artifact does not protect their Git history. Preview private work on loopback inside the private workspace. Keep Medium export ZIPs away from the public source checkout. Copy only reviewed publication-ready Markdown and assets into public Git. Published → Archived can preserve the permalink with an archive notice. Published → Draft requires removing the entry from a future artifact and evaluating the already-public Git history and caches.
+The [writing architecture](writing.md) and [local authoring guide](authoring-guide.md) cover English and Persian Markdown, private previews, local publishing and archiving, RSS, Pagefind, and the release gate.
 
 ## Legacy compatibility and deployment gates
 

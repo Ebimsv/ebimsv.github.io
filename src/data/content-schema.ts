@@ -9,56 +9,7 @@ const identity = {
   featured: z.boolean().default(false),
 };
 
-export const articleSchema = z
-  .object({
-    ...identity,
-    subtitle: z.string().optional(),
-    excerpt: z.string().optional(),
-    author: slug.default("ebrahim-mousavi"),
-    language: z.enum(["en", "fa"]).default("en"),
-    status: z.enum(["draft", "published", "archived"]).default("draft"),
-    publishedAt: z.iso.date().optional(),
-    updatedAt: z.iso.date().optional(),
-    coverImage: z
-      .object({
-        src: z.string().min(1),
-        alt: z.string().min(1),
-        caption: z.string().optional(),
-      })
-      .optional(),
-    category: slug.optional(),
-    tags: z.array(slug).default([]),
-    seriesId: slug.optional(),
-    seriesOrder: z.number().int().positive().optional(),
-    canonicalUrl: z.url({ protocol: /^https?$/ }).optional(),
-    mediumUrl: z.url({ protocol: /^https?$/ }).optional(),
-    seoTitle: z.string().optional(),
-    seoDescription: z.string().optional(),
-  })
-  .refine(
-    (entry) =>
-      entry.status !== "published" || (entry.publishedAt && entry.category),
-    {
-      message: "Published articles require publishedAt and category.",
-    },
-  )
-  .refine(
-    (entry) =>
-      (entry.seriesId === undefined) === (entry.seriesOrder === undefined),
-    {
-      message: "Supply seriesId and seriesOrder together.",
-    },
-  )
-  .refine(
-    (entry) =>
-      !entry.updatedAt ||
-      (entry.publishedAt && entry.updatedAt >= entry.publishedAt),
-    {
-      message: "updatedAt requires a publishedAt date no later than updatedAt.",
-    },
-  );
-
-export const seriesSchema = z.object(identity);
+export { articleSchema, seriesSchema } from "./writing-schema.ts";
 
 export const projectSchema = z
   .object({
@@ -214,6 +165,10 @@ export const featuredWritingSchema = z.object({
       title: z.string().min(1),
       description: z.string().min(1),
       provider: z.string().min(1),
+      originalPublishedAt: z.iso.date().optional(),
+      category: slug.optional(),
+      tags: z.array(slug).optional(),
+      seriesId: slug.optional(),
       href: z.url({ protocol: /^https?$/ }),
     }),
   ),

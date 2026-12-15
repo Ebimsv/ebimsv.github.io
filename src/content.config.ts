@@ -9,11 +9,19 @@ import {
 
 export const collections = {
   writing: defineCollection({
-    loader: glob({ base: "./src/content", pattern: "writing/**/*.md" }),
+    loader: glob({
+      base: "./src/content",
+      pattern: "writing/*/index.md",
+      generateId: ({ entry }) => entry,
+    }),
     schema: articleSchema,
   }),
   series: defineCollection({
-    loader: glob({ base: "./src/content", pattern: "series/**/*.md" }),
+    loader: glob({
+      base: "./src/content",
+      pattern: "series/*/index.md",
+      generateId: ({ entry }) => entry,
+    }),
     schema: seriesSchema,
   }),
   projects: defineCollection({

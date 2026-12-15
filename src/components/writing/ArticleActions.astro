@@ -1,0 +1,72 @@
+---
+interface Props {
+  language: "en" | "fa";
+}
+const { language } = Astro.props;
+---
+
+<div data-article-actions data-language={language}>
+  <button
+    hidden
+    type="button"
+    class="button button--secondary"
+    data-copy-article
+  >
+    {language === "fa" ? "کپی پیوند مقاله" : "Copy article link"}
+  </button>
+  <span role="status" class="visually-hidden" data-copy-status></span>
+</div>
+
+<script>
+  const actions = document.querySelector<HTMLElement>("[data-article-actions]");
+  const link = actions?.querySelector<HTMLButtonElement>("[data-copy-article]");
+  const status = actions?.querySelector("[data-copy-status]");
+  if (actions && link && status && navigator.clipboard) {
+    const fa = actions.dataset.language === "fa";
+    async function copy(button: HTMLButtonElement, value: string) {
+      const original = button.textContent ?? "";
+      try {
+        await navigator.clipboard.writeText(value);
+        button.textContent = fa ? "کپی شد" : "Copied";
+      } catch {
+        button.textContent = fa ? "کپی ناموفق" : "Copy failed";
+      }
+      if (status) status.textContent = button.textContent;
+      window.setTimeout(() => {
+        button.textContent = original;
+      }, 1600);
+    }
+
+    link.hidden = false;
+    link.addEventListener("click", () => {
+      const url = new URL(window.location.href);
+      url.hash = "";
+      copy(link, url.href);
+    });
+
+    for (const pre of document.querySelectorAll<HTMLPreElement>(
+      ".article-prose pre",
+    )) {
+      const code = pre.querySelector("code");
+      if (!code || !pre.dataset.language) continue;
+      const frame = document.createElement("div");
+      frame.className = "code-frame";
+      const toolbar = document.createElement("div");
+      toolbar.className = "code-tools metadata";
+      const language = document.createElement("span");
+      language.textContent = pre.dataset.language;
+      const button = document.createElement("button");
+      button.type = "button";
+      button.className = "button button--secondary";
+      button.textContent = fa ? "کپی کد" : "Copy code";
+      button.addEventListener("click", () =>
+        copy(button, code.textContent ?? ""),
+      );
+      toolbar.append(language, button);
+      pre.before(frame);
+      frame.append(toolbar, pre);
+      pre.tabIndex = 0;
+      pre.setAttribute("aria-label", fa ? "نمونهٔ کد" : "Scrollable code");
+    }
+  }
+</script>

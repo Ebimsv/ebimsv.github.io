@@ -1,6 +1,6 @@
 # Ebrahim Mousavi · Website
 
-An Astro website with static HTML, native browser controls, and file-based content. The development branch includes Home, About, Projects, Research, Teaching, CV, and individual project case studies. The GitHub Pages site continues to use the approved baseline on `main`.
+An Astro website with static HTML, native browser controls, and file-based content. The development branch includes Home, About, Projects, Research, Teaching, CV, individual project case studies, and the technical writing platform. The GitHub Pages site continues to use the approved baseline on `main`.
 
 ## Local development
 
@@ -41,3 +41,7 @@ Open the localhost URL printed by Astro, typically `http://127.0.0.1:4321/`. To 
 Develop on `feature/astro-redesign`. Pull requests and pushes to that branch run checks with read-only repository permissions. `deploy-pages.yml.disabled` is a future manual workflow restricted to `main` and has no effect in its current filename. Do not enable it or change Pages settings until deployment is approved. The development portfolio emits `noindex, nofollow` even when built for production. The published release must explicitly enable indexing on public pages and revise the release checks in the approved deployment phase.
 
 See the [foundation guide](docs/foundation.md) for design tokens, publishing contracts, compatibility, and the release gate. See the [portfolio guide](docs/portfolio.md) for content editing and relationship checks.
+
+## Publishing
+
+Start with the [local authoring guide](docs/authoring-guide.md). It shows private drafting, Astro preview, validation, local publication and archiving. See the [publishing architecture](docs/writing.md) and [metadata reference](docs/article-schema.md) for route, search, series and schema details.

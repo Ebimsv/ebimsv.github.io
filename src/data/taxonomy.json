@@ -1,0 +1,12 @@
+{
+  "categories": [
+    { "id": "engineering", "label": "Engineering" },
+    { "id": "machine-learning", "label": "Machine learning" },
+    { "id": "research", "label": "Research" }
+  ],
+  "tags": [
+    { "id": "llms", "label": "Language models" },
+    { "id": "python", "label": "Python" },
+    { "id": "evaluation", "label": "Evaluation" }
+  ]
+}

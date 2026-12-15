@@ -13,7 +13,7 @@ export const navigation = [
   { href: "/about/", label: "About" },
   { href: "/projects/", label: "Projects" },
   { href: "/research/", label: "Research" },
-  { href: "/#writing", label: "Writing" },
+  { href: "/writing/", label: "Writing" },
   { href: "/teaching/", label: "Teaching" },
   { href: "/#contact", label: "Contact" },
   { href: "/cv/", label: "CV" },

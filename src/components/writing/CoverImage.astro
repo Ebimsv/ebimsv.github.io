@@ -1,0 +1,41 @@
+---
+import { Image } from "astro:assets";
+import type { ImageMetadata } from "astro";
+import type { ArticleData } from "../../data/writing-schema";
+
+interface Props {
+  filePath?: string;
+  cover: NonNullable<ArticleData["coverImage"]>;
+}
+const { filePath, cover } = Astro.props;
+const key =
+  (filePath ?? "")
+    .replaceAll("\\", "/")
+    .replace(/^\.?\//, "")
+    .replace(/index\.md$/, "") + cover.src.slice(2);
+const assets = import.meta.glob<{ default: ImageMetadata }>(
+  "/src/content/{writing,series}/*/media/*.{png,jpg,jpeg,webp,avif,svg,PNG,JPG,JPEG,WEBP,AVIF,SVG}",
+);
+const load = assets["/" + key];
+if (!load) throw new Error("Missing article cover: " + key);
+const { default: image } = await load();
+---
+
+<figure class="writing-cover">
+  <Image
+    src={image}
+    alt={cover.alt}
+    widths={[380, 720, 1080]
+      .filter((width) => width < image.width)
+      .concat(image.width)
+      .filter((width) => width <= 1080)}
+    sizes="(min-width: 48rem) 68ch, calc(100vw - 2rem)"
+    loading="lazy"
+    decoding="async"
+  />
+  {(cover.caption || cover.credit) && (
+    <figcaption>
+      {[cover.caption, cover.credit].filter(Boolean).join(" · ")}
+    </figcaption>
+  )}
+</figure>

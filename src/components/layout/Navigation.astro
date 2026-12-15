@@ -11,7 +11,8 @@ const pathname = Astro.url.pathname;
           href={href}
           aria-current={
             pathname === href ||
-            (href === "/projects/" && pathname.startsWith(href))
+            ((href === "/projects/" || href === "/writing/") &&
+              pathname.startsWith(href))
               ? "page"
               : undefined
           }

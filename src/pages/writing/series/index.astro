@@ -1,0 +1,26 @@
+---
+import PageLayout from "../../../layouts/PageLayout.astro";
+import PageHeading from "../../../components/portfolio/PageHeading.astro";
+import PortfolioSection from "../../../components/portfolio/PortfolioSection.astro";
+import SeriesList from "../../../components/writing/SeriesList.astro";
+import { getWriting } from "../../../lib/writing/writing";
+import { profile } from "../../../data/profile";
+
+const { collections } = await getWriting();
+const description = "Technical article series arranged in reading order.";
+---
+
+<PageLayout title={`Article series | ${profile.name}`} {description}>
+  <PageHeading
+    title="Article series"
+    {description}
+    parent={{ label: "Writing", href: "/writing/" }}
+  />
+  <PortfolioSection id="series-index" title="Published series">
+    {collections.length ? (
+      <SeriesList {collections} />
+    ) : (
+      <p>Series will appear here once their first article is published.</p>
+    )}
+  </PortfolioSection>
+</PageLayout>

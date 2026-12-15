@@ -1,0 +1,11 @@
+---
+import ArchivePage from "../../../components/writing/ArchivePage.astro";
+import { archivePageSize, getWriting } from "../../../lib/writing/writing";
+const { published } = await getWriting();
+---
+
+<ArchivePage
+  articles={published.slice(0, archivePageSize)}
+  number={1}
+  total={published.length}
+/>

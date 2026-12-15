@@ -3,6 +3,9 @@ import { Picture } from "astro:assets";
 import portrait from "../assets/portrait.webp";
 import Button from "../components/common/Button.astro";
 import TextLink from "../components/common/TextLink.astro";
+import WritingList from "../components/writing/WritingList.astro";
+import SeriesList from "../components/writing/SeriesList.astro";
+import { getWriting } from "../lib/writing/writing";
 import FeaturedWriting from "../components/portfolio/FeaturedWriting.astro";
 import PortfolioSection from "../components/portfolio/PortfolioSection.astro";
 import ProjectSummary from "../components/portfolio/ProjectSummary.astro";
@@ -17,6 +20,14 @@ import { profile } from "../data/profile";
 import PageLayout from "../layouts/PageLayout.astro";
 
 const { projects, publications, focus, instruction } = await getPortfolio();
+const writing = await getWriting();
+const selectedWriting = [
+  ...writing.featured,
+  ...writing.published.filter(({ data }) => !data.featured),
+].slice(0, 3);
+const selectedSeries = writing.collections
+  .filter(({ data }) => data.featured)
+  .slice(0, 2);
 const recentRole = career.experience[0];
 ---
 
@@ -28,7 +39,7 @@ const recentRole = career.experience[0];
       <p class="summary">{profile.summary}</p>
       <div class="intro-actions">
         <Button href="/projects/">Explore projects</Button>
-        <Button href="#writing" variant="secondary">
+        <Button href="/writing/" variant="secondary">
           Read my writing
         </Button>
       </div>
@@ -108,8 +119,10 @@ const recentRole = career.experience[0];
     id="writing"
     title="Technical writing"
     description={featuredWriting.description}
-    link={{ href: profile.socials.medium.href, label: "Read more on Medium" }}
+    link={{ href: "/writing/", label: "All writing" }}
   >
+    {selectedWriting.length > 0 && <WritingList articles={selectedWriting} />}
+    {selectedSeries.length > 0 && <SeriesList collections={selectedSeries} />}
     <FeaturedWriting entries={featuredWriting.entries} />
   </PortfolioSection>
 

@@ -1,0 +1,25 @@
+---
+import { seriesPath } from "../../lib/writing/catalog";
+import type { getWriting } from "../../lib/writing/writing";
+
+interface Props {
+  collections: Awaited<ReturnType<typeof getWriting>>["collections"];
+}
+const { collections } = Astro.props;
+---
+
+<ul class="entry-list">
+  {collections.map(({ data, articles }) => (
+    <li class="entry">
+      <p class="metadata">
+        {articles.length} {articles.length === 1 ? "article" : "articles"}
+      </p>
+      <h3>
+        <a class="heading-link" href={seriesPath(data.slug)}>
+          {data.title}
+        </a>
+      </h3>
+      <p>{data.description}</p>
+    </li>
+  ))}
+</ul>

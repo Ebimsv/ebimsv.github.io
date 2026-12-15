@@ -9,6 +9,7 @@ interface Props {
   socialImage?: string;
   socialImageAlt?: string;
   indexable?: boolean;
+  article?: { author: string; publishedAt?: string; updatedAt?: string };
 }
 
 const {
@@ -19,6 +20,7 @@ const {
   socialImage = site.socialImage,
   socialImageAlt = `Portrait of ${site.name}`,
   indexable = false,
+  article,
 } = Astro.props;
 const canonical = new URL(canonicalPath, Astro.site);
 const image = new URL(socialImage, Astro.site);
@@ -29,7 +31,20 @@ const image = new URL(socialImage, Astro.site);
 <link rel="canonical" href={canonical} />
 {!indexable && <meta name="robots" content="noindex, nofollow" />}
 <meta property="og:site_name" content={site.name} />
-<meta property="og:type" content="website" />
+<meta property="og:type" content={article ? "article" : "website"} />
+{article && <meta name="author" content={article.author} />}
+{article?.publishedAt && (
+  <meta
+    property="article:published_time"
+    content={`${article.publishedAt}T00:00:00Z`}
+  />
+)}
+{article?.updatedAt && (
+  <meta
+    property="article:modified_time"
+    content={`${article.updatedAt}T00:00:00Z`}
+  />
+)}
 <meta property="og:title" content={title} />
 <meta property="og:description" content={description} />
 <meta property="og:url" content={canonical} />
