@@ -76,7 +76,7 @@ For publishing, review the dry run, then run interactively and type `yes`, or pa
 
 Update an approved article by editing the public Markdown and setting `updatedAt` for an actual content revision. Preserve its ID, slug, and original `publishedAt`. Run `content:check`, `build`, and `preview` before committing. Archive through the confirmation command; the article stays readable by URL. Deleting a file permanently is a separate repository operation. Git history may retain previously published text.
 
-When deployment has been approved in a later phase, submit the reviewed commit through the release workflow for the authorized branch. This phase keeps the existing deployment workflow disabled.
+The default build is a noindex preview. Run `npm run build:release` to check an eligible public article in `dist-release/`. When deployment is separately approved, follow the [release runbook](release-checklist.md).
 
 ## Troubleshooting
 

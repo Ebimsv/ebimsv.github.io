@@ -41,6 +41,7 @@ const expectedPages = [
   "/teaching/",
   "/cv/",
   "/contact/",
+  "/404.html",
   "/writing/",
   "/writing/series/",
   "/writing/archive/",
@@ -164,10 +165,10 @@ test("all expected pages are static and unindexable, with unique metadata and se
         "content",
       );
     assert.match(metadata("robots"), /\bnoindex\b/, path);
-    const canonical = new URL(
-      articleByPath.get(path)?.canonicalUrl ?? path,
-      origin,
-    ).href;
+    const canonical =
+      path === "/404.html"
+        ? undefined
+        : new URL(articleByPath.get(path)?.canonicalUrl ?? path, origin).href;
     assert.equal(
       attribute(
         elements.find((node) => attribute(node, "rel") === "canonical"),
@@ -177,6 +178,11 @@ test("all expected pages are static and unindexable, with unique metadata and se
       path,
     );
     assert.equal(metadata("og:url"), canonical, path);
+    assert.ok(
+      !elements.some(
+        (node) => attribute(node, "type") === "application/ld+json",
+      ),
+    );
     const title = text(elements.find((node) => node.tagName === "title"));
     const description = metadata("description");
     assert.ok(title && description, path);
@@ -186,7 +192,9 @@ test("all expected pages are static and unindexable, with unique metadata and se
     assert.equal(metadata("twitter:description"), description, path);
     assert.ok(
       metadata("og:image") &&
+        metadata("og:image:alt") &&
         metadata("twitter:image") &&
+        metadata("twitter:image:alt") &&
         metadata("twitter:card"),
       path,
     );
@@ -206,7 +214,11 @@ test("all expected pages are static and unindexable, with unique metadata and se
     .sort();
   assert.deepEqual(
     html,
-    expectedPages.map((path) => `${path.slice(1)}index.html`).sort(),
+    expectedPages
+      .map((path) =>
+        path.endsWith("/") ? `${path.slice(1)}index.html` : path.slice(1),
+      )
+      .sort(),
   );
   assert.equal(
     files.some((file) =>
@@ -356,5 +368,21 @@ test("contact provides public profile fallback and safe default form markup", as
     elements.some(
       (node) => attribute(node, "href") === profile.socials.linkedin.href,
     ),
+  );
+});
+
+test("preview omits the sitemap, exposes the robots directive and includes a custom 404", async () => {
+  const robots = await readFile(staticFile("/robots.txt"), "utf8");
+  assert.equal(robots, "User-agent: *\nAllow: /\n");
+  await assert.rejects(stat(staticFile("/sitemap.xml")), { code: "ENOENT" });
+  const { elements } = pages.get("/404.html");
+  for (const href of ["/", "/writing/", "/projects/", "/contact/"])
+    assert.ok(
+      elements.some((node) => attribute(node, "href") === href),
+      href,
+    );
+  assert.match(
+    text(elements.find((node) => node.tagName === "h1")),
+    /Page not found/,
   );
 });

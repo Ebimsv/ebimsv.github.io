@@ -3,7 +3,7 @@ import tsParser from "@typescript-eslint/parser";
 import astro from "eslint-plugin-astro";
 
 export default [
-  { ignores: ["dist/**", ".astro/**", "public/**"] },
+  { ignores: ["dist/**", "dist-release/**", ".astro/**", "public/**"] },
   js.configs.recommended,
   ...astro.configs.recommended,
   {

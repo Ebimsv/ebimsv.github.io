@@ -10,12 +10,13 @@ import "../styles/global.css";
 interface Props {
   title?: string;
   description?: string;
-  canonicalPath?: string;
+  canonicalPath?: string | null;
   language?: "en" | "fa";
   direction?: "ltr" | "rtl";
   socialImage?: string;
   socialImageAlt?: string;
   indexable?: boolean;
+  structuredData?: Record<string, unknown>[];
   article?: { author: string; publishedAt?: string; updatedAt?: string };
 }
 

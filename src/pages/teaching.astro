@@ -1,4 +1,5 @@
 ---
+import { absolute } from "../lib/seo/structured";
 import TextLink from "../components/common/TextLink.astro";
 import CourseSummary from "../components/portfolio/CourseSummary.astro";
 import PageHeading from "../components/portfolio/PageHeading.astro";
@@ -11,9 +12,23 @@ const { instruction } = await getPortfolio();
 const title = "Teaching";
 const description =
   "Graduate machine learning instruction, public AI course material, technical tutorials, and mentoring.";
+const structuredData = teaching.courses.flatMap((course) =>
+  course.repository
+    ? [
+        {
+          "@type": "Course",
+          "@id": absolute(Astro.site, `/teaching/#${course.id}`),
+          name: course.title,
+          description: course.description,
+          url: absolute(Astro.site, `/teaching/#${course.id}`),
+          sameAs: course.repository,
+        },
+      ]
+    : [],
+);
 ---
 
-<PageLayout title={`${title} | ${profile.name}`} {description}>
+<PageLayout {structuredData} title={`${title} | ${profile.name}`} {description}>
   <PageHeading {title} {description} />
 
   <PortfolioSection id="instruction" title="Teaching experience">

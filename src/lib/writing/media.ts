@@ -110,6 +110,8 @@ export function checkedMedia(file: string, src: string) {
     );
   const base = realpathSync(dirname(file));
   const target = resolve(base, src);
+  if (!lstatSync(dirname(target)).isDirectory())
+    throw new Error("Media must use a regular in-bundle directory.");
   if (!lstatSync(target).isFile() || !isWithin(base, realpathSync(target))) {
     throw new Error("Image must be a regular in-bundle file.");
   }

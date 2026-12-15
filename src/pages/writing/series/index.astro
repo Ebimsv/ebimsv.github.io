@@ -10,7 +10,11 @@ const { collections } = await getWriting();
 const description = "Technical article series arranged in reading order.";
 ---
 
-<PageLayout title={`Article series | ${profile.name}`} {description}>
+<PageLayout
+  title={`Article series | ${profile.name}`}
+  {description}
+  indexable={collections.length > 0}
+>
   <PageHeading
     title="Article series"
     {description}

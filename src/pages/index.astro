@@ -1,4 +1,6 @@
 ---
+import { absolute, person } from "../lib/seo/structured";
+import { site } from "../data/site";
 import { Picture } from "astro:assets";
 import portrait from "../assets/portrait.webp";
 import Button from "../components/common/Button.astro";
@@ -29,9 +31,22 @@ const selectedSeries = writing.collections
   .filter(({ data }) => data.featured)
   .slice(0, 2);
 const recentRole = career.experience[0];
+const author = person(Astro.site);
+const structuredData = [
+  author,
+  {
+    "@type": "WebSite",
+    "@id": absolute(Astro.site, "/#website"),
+    url: absolute(Astro.site, "/"),
+    name: site.name,
+    description: site.description,
+    inLanguage: site.language,
+    publisher: { "@id": author["@id"] },
+  },
+];
 ---
 
-<PageLayout>
+<PageLayout {structuredData}>
   <section class="intro" id="home" aria-labelledby="hero-heading">
     <div class="intro-copy">
       <p class="role metadata">{profile.role}</p>

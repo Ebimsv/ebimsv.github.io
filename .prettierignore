@@ -4,3 +4,5 @@ node_modules/
 public/
 package-lock.json
 .github/workflows/*.disabled
+
+dist-release/

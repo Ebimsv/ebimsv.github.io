@@ -1,10 +1,14 @@
-# Phase 2 template. GitHub Actions only loads files ending in .yml or .yaml.
+# Phase 6 release template. GitHub Actions does not load this filename.
 name: Deploy approved static site
 
 on:
   workflow_dispatch:
 
 permissions: {}
+
+concurrency:
+  group: pages
+  cancel-in-progress: false
 
 jobs:
   build:
@@ -30,9 +34,15 @@ jobs:
       - run: npm test
       - run: npm run build
       - run: npm run test:build
+      - name: Build and validate the release artifact
+        env:
+          SITE_URL: ${{ vars.SITE_URL }}
+        run: |
+          if [[ -z "$SITE_URL" ]]; then unset SITE_URL; fi
+          npm run build:release
       - uses: actions/upload-pages-artifact@7b1f4a764d45c48632c6b24a0339c27f5614fb0b # v4.0.0
         with:
-          path: dist
+          path: dist-release
   deploy:
     needs: build
     if: github.ref == 'refs/heads/main'
@@ -41,8 +51,6 @@ jobs:
     permissions:
       pages: write
       id-token: write
-    concurrency:
-      group: github-pages
     environment:
       name: github-pages
       url: ${{ steps.deployment.outputs.page_url }}

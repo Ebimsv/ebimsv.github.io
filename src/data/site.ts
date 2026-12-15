@@ -5,7 +5,8 @@ export const site = {
   title: `${profile.name} | ${profile.role}`,
   description: profile.summary,
   language: "en",
-  socialImage: "/images/profile.png",
+  socialImage: "/images/social-card.jpg",
+  socialImageAlt: `${profile.name} · ${profile.role}`,
 } as const;
 
 export const navigation = [

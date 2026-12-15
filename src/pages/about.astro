@@ -1,4 +1,5 @@
 ---
+import { absolute, person } from "../lib/seo/structured";
 import CVLinks from "../components/common/CVLinks.astro";
 import SocialLinks from "../components/common/SocialLinks.astro";
 import TextLink from "../components/common/TextLink.astro";
@@ -12,9 +13,20 @@ const { focus } = await getPortfolio();
 const title = "About";
 const description =
   "Ebrahim Mousavi’s engineering experience, education, and work across generative AI, research, and technical teaching.";
+const author = person(Astro.site);
+const structuredData = [
+  author,
+  {
+    "@type": "ProfilePage",
+    "@id": absolute(Astro.site, "/about/#profile"),
+    url: absolute(Astro.site, "/about/"),
+    name: title,
+    mainEntity: { "@id": author["@id"] },
+  },
+];
 ---
 
-<PageLayout title={`${title} | ${profile.name}`} {description}>
+<PageLayout {structuredData} title={`${title} | ${profile.name}`} {description}>
   <PageHeading {title} description={profile.biography}>
     <p class="metadata">{profile.location}</p>
     <CVLinks />

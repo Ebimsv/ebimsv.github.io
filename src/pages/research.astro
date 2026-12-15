@@ -1,4 +1,5 @@
 ---
+import { absolute } from "../lib/seo/structured";
 import SocialLinks from "../components/common/SocialLinks.astro";
 import TextLink from "../components/common/TextLink.astro";
 import PageHeading from "../components/portfolio/PageHeading.astro";
@@ -23,9 +24,31 @@ const groups = [
 const title = "Research";
 const description =
   "Publications and research interests in language-model adaptation, retrieval, and multimodal learning.";
+const structuredData = publications.flatMap(({ data }) => {
+  const url = data.doi
+    ? `https://doi.org/${data.doi}`
+    : data.arxiv
+      ? `https://arxiv.org/abs/${data.arxiv}`
+      : data.url;
+  if (!url || data.status === "in-preparation") return [];
+  return [
+    {
+      "@type": "ScholarlyArticle",
+      "@id": absolute(Astro.site, `/research/#${data.id}`),
+      url,
+      headline: data.title,
+      description: data.description,
+      author: data.authors.map((name) => ({ "@type": "Person", name })),
+      datePublished: String(data.onlineYear ?? data.year),
+      isPartOf: data.venue
+        ? { "@type": "Periodical", name: data.venue }
+        : undefined,
+    },
+  ];
+});
 ---
 
-<PageLayout title={`${title} | ${profile.name}`} {description}>
+<PageLayout {structuredData} title={`${title} | ${profile.name}`} {description}>
   <PageHeading {title} {description}>
     <SocialLinks profiles={["scholar", "orcid"]} />
   </PageHeading>

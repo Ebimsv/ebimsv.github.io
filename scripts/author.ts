@@ -248,6 +248,12 @@ async function preview(
     console.log(
       `Private preview: http://127.0.0.1:${port}${articlePath(entry.data.slug)}\nStop with Ctrl+C.`,
     );
+    const previewEnv: NodeJS.ProcessEnv = {
+      ...process.env,
+      ASTRO_TELEMETRY_DISABLED: "1",
+      SITE_INDEXING: "preview",
+    };
+    delete previewEnv.CONTACT_FORMSPREE_ID;
     const child = spawn(
       process.execPath,
       [
@@ -262,7 +268,7 @@ async function preview(
       {
         cwd: scratch,
         stdio: "inherit",
-        env: { ...process.env, ASTRO_TELEMETRY_DISABLED: "1" },
+        env: previewEnv,
       },
     );
     const stop = () => child.kill("SIGTERM");

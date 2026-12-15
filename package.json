@@ -10,7 +10,8 @@
   "packageManager": "npm@11.16.0",
   "scripts": {
     "dev": "astro dev",
-    "build": "npm run content:check && astro build && node scripts/pagefind.mjs",
+    "build": "node scripts/build.mjs",
+    "build:release": "node scripts/build.mjs --release",
     "preview": "astro preview",
     "check": "astro check",
     "lint": "eslint .",

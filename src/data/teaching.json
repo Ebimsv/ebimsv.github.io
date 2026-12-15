@@ -4,7 +4,7 @@
       "id": "university-teaching",
       "title": "Graduate machine learning instruction",
       "organization": "Tarbiat Modares University",
-      "description": "Taught machine learning to master's and doctoral students under Gholam Ali Montazer, using practical examples alongside the course material.",
+      "description": "Supported graduate machine learning instruction under Gholam Ali Montazer with practical examples for master’s and doctoral students.",
       "courseId": "machine-learning"
     },
     {
@@ -46,6 +46,6 @@
     }
   ],
   "mentoring": {
-    "description": "I mentor students and engineers in experiment design, model development, and reproducible research. Past mentoring has included graduate work on language models and support with technical writing."
+    "description": "My mentoring has focused on experiment design, model development, and reproducible research. Past mentoring has included graduate work on language models and support with technical writing."
   }
 }

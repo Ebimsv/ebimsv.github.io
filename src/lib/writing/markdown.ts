@@ -103,18 +103,63 @@ export function articleMarkup() {
     function transform(node: HtmlNode) {
       node.children = node.children?.map((child) => {
         transform(child);
-        if (child.tagName === "table") {
+        const classes = child.properties?.className;
+        const displayMath =
+          Array.isArray(classes) && classes.includes("katex-display");
+        if (
+          child.tagName === "table" ||
+          child.tagName === "pre" ||
+          displayMath
+        ) {
+          const [name, label] = displayMath
+            ? ["equation-scroll", "Scrollable equation"]
+            : child.tagName === "pre"
+              ? ["code-scroll", "Scrollable code"]
+              : ["table-scroll", "Scrollable table"];
           return {
             type: "element",
-            tagName: "div",
+            tagName: displayMath ? "span" : "div",
             properties: {
-              className: ["table-scroll"],
+              className: [name],
               tabIndex: 0,
               role: "region",
-              ariaLabel: "Scrollable table",
+              ariaLabel: label,
             },
             children: [child],
           };
+        }
+        if (child.tagName === "th") {
+          child.properties = { ...child.properties, scope: "col" };
+        }
+        if (
+          child.tagName === "a" &&
+          child.properties &&
+          "dataFootnoteBackref" in child.properties
+        ) {
+          const english = String(
+            child.properties.ariaLabel ?? "Back to reference",
+          );
+          const number = english.match(/\d+(?:-\d+)?/)?.[0];
+          delete child.properties.ariaLabel;
+          child.children = [
+            {
+              type: "element",
+              tagName: "span",
+              properties: { className: ["footnote-return-en"] },
+              children: [{ type: "text", value: english }],
+            },
+            {
+              type: "element",
+              tagName: "span",
+              properties: { className: ["footnote-return-fa"], lang: "fa" },
+              children: [
+                {
+                  type: "text",
+                  value: `بازگشت به ارجاع${number ? ` ${number}` : ""}`,
+                },
+              ],
+            },
+          ];
         }
         if (child.tagName === "blockquote") {
           const paragraph = child.children?.find(

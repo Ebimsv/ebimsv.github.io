@@ -1,14 +1,17 @@
 ---
+import { releaseIndexing } from "../../lib/seo/environment";
+import { canIndexPage, jsonLd } from "../../lib/seo/policy";
 import { site } from "../../data/site";
 
 interface Props {
   title?: string;
   description?: string;
-  canonicalPath?: string;
+  canonicalPath?: string | null;
   language?: string;
   socialImage?: string;
   socialImageAlt?: string;
   indexable?: boolean;
+  structuredData?: Record<string, unknown>[];
   article?: { author: string; publishedAt?: string; updatedAt?: string };
 }
 
@@ -18,18 +21,29 @@ const {
   canonicalPath = Astro.url.pathname,
   language = site.language,
   socialImage = site.socialImage,
-  socialImageAlt = `Portrait of ${site.name}`,
-  indexable = false,
+  socialImageAlt = site.socialImageAlt,
+  indexable = true,
+  structuredData = [],
   article,
 } = Astro.props;
-const canonical = new URL(canonicalPath, Astro.site);
+const page = new URL(Astro.url.pathname, Astro.site);
+const canonical =
+  canonicalPath === null ? null : new URL(canonicalPath, Astro.site);
+const index = canIndexPage(releaseIndexing, indexable, page, canonical);
 const image = new URL(socialImage, Astro.site);
 ---
 
 <title>{title}</title>
 <meta name="description" content={description} />
-<link rel="canonical" href={canonical} />
-{!indexable && <meta name="robots" content="noindex, nofollow" />}
+{canonical && <link rel="canonical" href={canonical} />}
+<meta name="robots" content={index ? "index, follow" : "noindex, nofollow"} />
+{index && structuredData.length > 0 && (
+  <script
+    is:inline
+    type="application/ld+json"
+    set:html={jsonLd(structuredData)}
+  />
+)}
 <meta property="og:site_name" content={site.name} />
 <meta property="og:type" content={article ? "article" : "website"} />
 {article && <meta name="author" content={article.author} />}
@@ -47,9 +61,16 @@ const image = new URL(socialImage, Astro.site);
 )}
 <meta property="og:title" content={title} />
 <meta property="og:description" content={description} />
-<meta property="og:url" content={canonical} />
+{canonical && <meta property="og:url" content={canonical} />}
 <meta property="og:image" content={image} />
 <meta property="og:image:alt" content={socialImageAlt} />
+{socialImage === site.socialImage && (
+  <>
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:type" content="image/jpeg" />
+  </>
+)}
 <meta property="og:locale" content={language === "fa" ? "fa_IR" : "en_US"} />
 <meta name="twitter:card" content="summary_large_image" />
 <meta name="twitter:title" content={title} />

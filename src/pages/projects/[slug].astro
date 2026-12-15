@@ -1,4 +1,5 @@
 ---
+import { absolute, breadcrumbs } from "../../lib/seo/structured";
 import { render } from "astro:content";
 import type { InferGetStaticPropsType } from "astro";
 import TextLink from "../../components/common/TextLink.astro";
@@ -22,14 +23,26 @@ const { entry } = Astro.props;
 const { Content } = await render(entry);
 const { title, description, category, contribution, technologies, links } =
   entry.data;
+const parent = { label: "Projects", href: "/projects/" };
+const current = { label: title, href: Astro.url.pathname };
+const repository = links.find(({ href }) =>
+  /^https:\/\/github\.com\/[^/]+\/[^/]+\/?$/.test(href),
+);
+const structuredData = [
+  breadcrumbs(Astro.site, parent, current),
+  {
+    "@type": repository ? "SoftwareSourceCode" : "CreativeWork",
+    "@id": absolute(Astro.site, `${current.href}#project`),
+    name: title,
+    description,
+    url: absolute(Astro.site, current.href),
+    codeRepository: repository?.href,
+  },
+];
 ---
 
-<PageLayout title={`${title} | ${profile.name}`} {description}>
-  <PageHeading
-    {title}
-    {description}
-    parent={{ label: "Projects", href: "/projects/" }}
-  >
+<PageLayout {structuredData} title={`${title} | ${profile.name}`} {description}>
+  <PageHeading {title} {description} {parent}>
     <p class="metadata">{category}</p>
   </PageHeading>
   <div class="case-grid">

@@ -1,4 +1,5 @@
 ---
+import { absolute } from "../lib/seo/structured";
 import SocialLinks from "../components/common/SocialLinks.astro";
 import TextLink from "../components/common/TextLink.astro";
 import ContactForm from "../components/contact/ContactForm.astro";
@@ -8,9 +9,18 @@ import { profile } from "../data/profile";
 import PageLayout from "../layouts/PageLayout.astro";
 
 const description = profile.collaboration;
+const structuredData = [
+  {
+    "@type": "ContactPage",
+    url: absolute(Astro.site, "/contact/"),
+    name: "Contact",
+    description,
+    about: { "@id": absolute(Astro.site, "/#person") },
+  },
+];
 ---
 
-<PageLayout title={`Contact | ${profile.name}`} {description}>
+<PageLayout {structuredData} title={`Contact | ${profile.name}`} {description}>
   <PageHeading title="Contact" {description} />
 
   <div class="contact-grid">
@@ -25,6 +35,16 @@ const description = profile.collaboration;
       <SocialLinks profiles={["linkedin", "github", "scholar", "orcid"]} />
     </aside>
   </div>
+
+  <PortfolioSection id="privacy" title="Privacy">
+    <p>
+      If you email me, your email provider and mine process the message so I can
+      respond. The site stores your color theme preference on this device.
+      GitHub Pages serves the site, and external links open independent services
+      with their own privacy policies. The site has no analytics tracker or
+      first-party tracking cookies.
+    </p>
+  </PortfolioSection>
 
   <PortfolioSection id="collaboration" title="Consulting & collaboration">
     <ul class="entry-list">

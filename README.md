@@ -12,19 +12,20 @@ npm ci
 npm run dev
 ```
 
-Open the localhost URL printed by Astro, typically `http://127.0.0.1:4321/`. To inspect a production artifact locally, stop the development server and run `npm run build` followed by `npm run preview`.
+Open the localhost URL printed by Astro, typically `http://127.0.0.1:4321/`. To inspect a preview artifact, run `npm run build` followed by `npm run preview`. To produce an indexable release candidate, explicitly run `npm run build:release` and serve `dist-release/` on loopback.
 
-| Command                | Purpose                                                                              |
-| ---------------------- | ------------------------------------------------------------------------------------ |
-| `npm run dev`          | Local Astro development server                                                       |
-| `npm run build`        | Static production artifact in `dist/`                                                |
-| `npm run preview`      | Serve the built artifact locally                                                     |
-| `npm run check`        | Astro and TypeScript diagnostics                                                     |
-| `npm run lint`         | ESLint on source and tests                                                           |
-| `npm run format`       | Apply Prettier                                                                       |
-| `npm run format:check` | Check formatting without writing                                                     |
-| `npm test`             | Unit tests for content and token contrast                                            |
-| `npm run test:build`   | Validate internal links, static output, media, and file compatibility after building |
+| Command                 | Purpose                                                                              |
+| ----------------------- | ------------------------------------------------------------------------------------ |
+| `npm run dev`           | Local Astro development server                                                       |
+| `npm run build`         | Non-indexable static preview in `dist/`                                              |
+| `npm run build:release` | Validate and write the indexable release candidate to `dist-release/`                |
+| `npm run preview`       | Serve the built artifact locally                                                     |
+| `npm run check`         | Astro and TypeScript diagnostics                                                     |
+| `npm run lint`          | ESLint on source and tests                                                           |
+| `npm run format`        | Apply Prettier                                                                       |
+| `npm run format:check`  | Check formatting without writing                                                     |
+| `npm test`              | Unit tests for content and token contrast                                            |
+| `npm run test:build`    | Validate internal links, static output, media, and file compatibility after building |
 
 ## Structure
 
@@ -38,9 +39,11 @@ Open the localhost URL printed by Astro, typically `http://127.0.0.1:4321/`. To 
 
 ## Branch and deployment
 
-Develop on `feature/astro-redesign`. Pull requests and pushes to that branch run checks with read-only repository permissions. `deploy-pages.yml.disabled` is a future manual workflow restricted to `main` and has no effect in its current filename. Do not enable it or change Pages settings until deployment is approved. The development portfolio emits `noindex, nofollow` even when built for production. The published release must explicitly enable indexing on public pages and revise the release checks in the approved deployment phase.
+Develop on `feature/astro-redesign`. Pull requests and pushes to that branch run checks with read-only repository permissions. `deploy-pages.yml.disabled` is a future manual workflow restricted to `main` and has no effect in its current filename. Do not enable it or change Pages settings until deployment is approved. The standard build is non-indexable. The explicit release build emits an indexable artifact for eligible routes and never deploys it.
 
 See the [foundation guide](docs/foundation.md) for design tokens, publishing contracts, compatibility, and the release gate. See the [portfolio guide](docs/portfolio.md) for content editing and relationship checks.
+
+See the [release runbook](docs/release-checklist.md) and [SEO guide](docs/seo.md) for the local and deployment checks.
 
 ## Publishing
 

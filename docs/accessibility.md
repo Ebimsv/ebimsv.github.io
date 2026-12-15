@@ -1,0 +1,7 @@
+# Accessibility verification
+
+The design target is WCAG 2.2 AA. The site uses one main landmark and H1 per page, a keyboard skip link, a native mobile navigation disclosure, a visible theme preference control and native focusable links and buttons. Contact errors are associated with labels and exposed through a status region. Entering an inquiry type from a deep link picks a valid option without moving focus away from the requested section.
+
+Articles use semantic headings, accessible figure captions, table column headers and focusable scroll regions for wide tables, code and display equations. Syntax remains left-to-right in Persian articles and scrolls independently of the page. KaTeX includes accessible MathML alongside its visual rendering. Footnote return links use visible labels. The font switch is scoped to Persian content and does not place an additional font request on unrelated pages. [WCAG 2.2](https://www.w3.org/TR/WCAG22/)
+
+For each significant interface change, test keyboard use with and without enhanced JavaScript, light and dark appearance, browser zoom and 320 CSS-pixel reflow, language and accessible names, article navigation, focus and error feedback. Run axe against both document and non-default states and inspect any manual findings. A passing axe result or high Lighthouse accessibility score is one component of the audit. Use an actual screen reader when a suitable interactive desktop and assistive-technology configuration are available.

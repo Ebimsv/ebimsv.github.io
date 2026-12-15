@@ -61,7 +61,7 @@ const diagram = `<svg xmlns="http://www.w3.org/2000/svg" width="720" height="245
 
 function figurePng() {
   const width = 640,
-    height = 240;
+    height = 336;
   const raw = Buffer.alloc((width * 3 + 1) * height);
   for (let y = 0; y < height; y++)
     for (let x = 0; x < width; x++) {
@@ -210,6 +210,10 @@ export function populatedFixtures({ publicRoot }) {
       seriesOrder: 1,
       featured: true,
       updatedAt: "2026-06-20",
+      coverImage: {
+        src: "./media/reference.png",
+        alt: "Synthetic reference chart",
+      },
     },
     english,
     { "residual.svg": diagram, "reference.png": figurePng() },

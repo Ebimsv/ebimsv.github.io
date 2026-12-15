@@ -1,6 +1,6 @@
 ---
 import { Image } from "astro:assets";
-import type { ImageMetadata } from "astro";
+import { loadCover } from "../../lib/writing/cover";
 import type { ArticleData } from "../../data/writing-schema";
 
 interface Props {
@@ -8,17 +8,7 @@ interface Props {
   cover: NonNullable<ArticleData["coverImage"]>;
 }
 const { filePath, cover } = Astro.props;
-const key =
-  (filePath ?? "")
-    .replaceAll("\\", "/")
-    .replace(/^\.?\//, "")
-    .replace(/index\.md$/, "") + cover.src.slice(2);
-const assets = import.meta.glob<{ default: ImageMetadata }>(
-  "/src/content/{writing,series}/*/media/*.{png,jpg,jpeg,webp,avif,svg,PNG,JPG,JPEG,WEBP,AVIF,SVG}",
-);
-const load = assets["/" + key];
-if (!load) throw new Error("Missing article cover: " + key);
-const { default: image } = await load();
+const image = await loadCover(filePath, cover);
 ---
 
 <figure class="writing-cover">

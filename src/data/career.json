@@ -3,9 +3,9 @@
     {
       "id": "makan-system",
       "organization": "Makan System",
-      "role": "AI Team Lead, LLMs & Agents",
+      "role": "Applied AI Research and Development",
       "start": "2024-08",
-      "description": "Lead applied R&D on domain-specific models, retrieval pipelines, and agent workflows in research collaborations. The work spans supervised fine-tuning, preference alignment, and efficient inference.",
+      "description": "Worked on domain-specific models, retrieval pipelines, and agent workflows in research collaborations. The work included supervised fine-tuning, preference alignment, and efficient inference.",
       "technologies": ["LoRA / QLoRA", "DPO / GRPO", "vLLM", "TensorRT-LLM"]
     },
     {

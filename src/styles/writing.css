@@ -52,14 +52,21 @@
 .article-prose figure {
   margin-inline: 0;
 }
-.article-prose :is(pre, .table-scroll, .katex-display) {
+.article-prose :is(.code-scroll, .table-scroll, .equation-scroll) {
+  display: block;
   max-inline-size: 100%;
   overflow-x: auto;
+  scroll-margin: var(--space-2);
 }
-.article-prose :is(pre, .katex-display) {
+.article-prose
+  :is(.code-scroll, .table-scroll, .equation-scroll):focus-visible {
+  outline-offset: -2px;
+}
+.article-prose :is(.code-scroll, .katex-display) {
   direction: ltr;
 }
 .article-prose pre {
+  min-inline-size: max-content;
   background: var(--surface);
   padding: var(--space-4);
   margin: 0;
@@ -120,6 +127,8 @@
   background: var(--surface);
 }
 .article-prose .katex-display {
+  color: var(--text);
+  min-inline-size: max-content;
   padding-block: var(--space-2);
 }
 .article-outline {
@@ -200,4 +209,13 @@
   display: inline-block;
   min-width: 100%;
   box-shadow: -3px 0 var(--accent);
+}
+
+.article-prose:not([lang="fa"]) .footnote-return-fa,
+.article-prose[lang="fa"] .footnote-return-en {
+  display: none;
+}
+
+.article-prose a[data-footnote-backref] {
+  font-size: var(--size-small);
 }

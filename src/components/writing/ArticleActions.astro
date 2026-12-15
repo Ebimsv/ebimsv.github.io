@@ -24,7 +24,8 @@ const { language } = Astro.props;
   if (actions && link && status && navigator.clipboard) {
     const fa = actions.dataset.language === "fa";
     async function copy(button: HTMLButtonElement, value: string) {
-      const original = button.textContent ?? "";
+      const original = (button.dataset.copyLabel ??=
+        button.textContent?.trim() ?? "");
       try {
         await navigator.clipboard.writeText(value);
         button.textContent = fa ? "کپی شد" : "Copied";
@@ -48,7 +49,8 @@ const { language } = Astro.props;
       ".article-prose pre",
     )) {
       const code = pre.querySelector("code");
-      if (!code || !pre.dataset.language) continue;
+      const scroll = pre.closest(".code-scroll");
+      if (!code || !pre.dataset.language || !scroll) continue;
       const frame = document.createElement("div");
       frame.className = "code-frame";
       const toolbar = document.createElement("div");
@@ -63,10 +65,8 @@ const { language } = Astro.props;
         copy(button, code.textContent ?? ""),
       );
       toolbar.append(language, button);
-      pre.before(frame);
-      frame.append(toolbar, pre);
-      pre.tabIndex = 0;
-      pre.setAttribute("aria-label", fa ? "نمونهٔ کد" : "Scrollable code");
+      scroll.before(frame);
+      frame.append(toolbar, scroll);
     }
   }
 </script>

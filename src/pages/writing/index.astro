@@ -1,4 +1,5 @@
 ---
+import { absolute } from "../../lib/seo/structured";
 import PageLayout from "../../layouts/PageLayout.astro";
 import PageHeading from "../../components/portfolio/PageHeading.astro";
 import PortfolioSection from "../../components/portfolio/PortfolioSection.astro";
@@ -20,9 +21,20 @@ const latest = writing.published
       !featured.some(({ data: selected }) => data.id === selected.id),
   )
   .slice(0, 10);
+const structuredData = [
+  {
+    "@type": "Blog",
+    "@id": absolute(Astro.site, "/writing/#blog"),
+    url: absolute(Astro.site, "/writing/"),
+    name: "Writing",
+    description: featuredWriting.description,
+    author: { "@id": absolute(Astro.site, "/#person") },
+  },
+];
 ---
 
 <PageLayout
+  {structuredData}
   title={`Writing | ${profile.name}`}
   description={featuredWriting.description}
 >

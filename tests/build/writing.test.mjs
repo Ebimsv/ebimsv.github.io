@@ -172,7 +172,7 @@ test(
       );
       assert.ok(
         contact.includes(
-          `name="twitter:image" content="${customOrigin}/images/profile.png"`,
+          `name="twitter:image" content="${customOrigin}/images/social-card.jpg"`,
         ),
       );
       assert.ok(contact.includes('href="https://github.com/Ebimsv"'));

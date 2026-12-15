@@ -26,7 +26,11 @@ const pagePath = (page: number) =>
   page === 1 ? "/writing/archive/" : `/writing/archive/page/${page}/`;
 ---
 
-<PageLayout title={`${title} | ${profile.name}`} {description}>
+<PageLayout
+  title={`${title} | ${profile.name}`}
+  {description}
+  indexable={articles.length > 0}
+>
   <PageHeading
     {title}
     {description}
