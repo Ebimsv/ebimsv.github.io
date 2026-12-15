@@ -1,0 +1,46 @@
+---
+import Header from "../components/layout/Header.astro";
+import Footer from "../components/layout/Footer.astro";
+import SEOHead from "../components/layout/SEOHead.astro";
+import SkipLink from "../components/layout/SkipLink.astro";
+import ThemeInitialization from "../components/layout/ThemeInitialization.astro";
+import { site } from "../data/site";
+import "../styles/global.css";
+
+interface Props {
+  title?: string;
+  description?: string;
+  canonicalPath?: string;
+  language?: "en" | "fa";
+  direction?: "ltr" | "rtl";
+  socialImage?: string;
+  socialImageAlt?: string;
+  indexable?: boolean;
+}
+
+const {
+  language = site.language,
+  direction = language === "fa" ? "rtl" : "ltr",
+  ...metadata
+} = Astro.props;
+---
+
+<!doctype html>
+<html lang={language} dir={direction}>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="color-scheme" content="light dark" />
+    <ThemeInitialization />
+    <link rel="icon" href="/icons/favicon.svg" type="image/svg+xml" />
+    <SEOHead language={language} {...metadata} />
+  </head>
+  <body>
+    <SkipLink />
+    <Header />
+    <main id="main" tabindex="-1">
+      <slot />
+    </main>
+    <Footer />
+  </body>
+</html>

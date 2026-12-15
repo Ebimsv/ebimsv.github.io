@@ -1,1 +1,11 @@
-.vscode
+.vscode/
+node_modules/
+dist/
+.astro/
+.env
+.env.*
+!.env.example
+private-drafts/
+playwright-report/
+test-results/
+.DS_Store

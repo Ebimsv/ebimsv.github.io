@@ -1,0 +1,43 @@
+---
+import { site } from "../../data/site";
+
+interface Props {
+  title?: string;
+  description?: string;
+  canonicalPath?: string;
+  language?: string;
+  socialImage?: string;
+  socialImageAlt?: string;
+  indexable?: boolean;
+}
+
+const {
+  title = site.title,
+  description = site.description,
+  canonicalPath = Astro.url.pathname,
+  language = site.language,
+  socialImage = site.socialImage,
+  socialImageAlt = `Portrait of ${site.name}`,
+  indexable = false,
+} = Astro.props;
+const canonical = new URL(canonicalPath, Astro.site);
+const image = new URL(socialImage, Astro.site);
+---
+
+<title>{title}</title>
+<meta name="description" content={description} />
+<link rel="canonical" href={canonical} />
+{!indexable && <meta name="robots" content="noindex, nofollow" />}
+<meta property="og:site_name" content={site.name} />
+<meta property="og:type" content="website" />
+<meta property="og:title" content={title} />
+<meta property="og:description" content={description} />
+<meta property="og:url" content={canonical} />
+<meta property="og:image" content={image} />
+<meta property="og:image:alt" content={socialImageAlt} />
+<meta property="og:locale" content={language === "fa" ? "fa_IR" : "en_US"} />
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:title" content={title} />
+<meta name="twitter:description" content={description} />
+<meta name="twitter:image" content={image} />
+<meta name="twitter:image:alt" content={socialImageAlt} />

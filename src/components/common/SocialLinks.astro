@@ -1,0 +1,26 @@
+---
+import profile from "../../data/profile.json";
+import TextLink from "./TextLink.astro";
+---
+
+<ul class="social-links" aria-label="Professional profiles">
+  {profile.socials.map(({ href, label }) => (
+    <li>
+      <TextLink href={href}>
+        {label}
+        <span aria-hidden="true"> ↗</span>
+      </TextLink>
+    </li>
+  ))}
+</ul>
+
+<style>
+  .social-links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-2) var(--space-6);
+    list-style: none;
+    margin: 0;
+    padding: 0;
+  }
+</style>

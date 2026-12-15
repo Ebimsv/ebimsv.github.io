@@ -1,0 +1,17 @@
+---
+import BaseLayout from "./BaseLayout.astro";
+import Container from "../components/common/Container.astro";
+import type { ComponentProps } from "astro/types";
+
+interface Props extends ComponentProps<typeof BaseLayout> {
+  width?: "site" | "reading";
+}
+
+const { width = "site", ...metadata } = Astro.props;
+---
+
+<BaseLayout {...metadata}>
+  <Container {width}>
+    <slot />
+  </Container>
+</BaseLayout>

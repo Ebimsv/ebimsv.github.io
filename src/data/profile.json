@@ -1,0 +1,34 @@
+{
+  "name": "Ebrahim Mousavi",
+  "role": "Generative AI Engineer & Researcher",
+  "summary": "I build domain-specific language models, retrieval systems, and AI agents, from fine-tuning and alignment through deployment.",
+  "focus": [
+    {
+      "title": "LLM systems",
+      "description": "Domain adaptation, fine-tuning, and preference alignment."
+    },
+    {
+      "title": "Retrieval & agents",
+      "description": "RAG pipelines, knowledge systems, and agent workflows."
+    },
+    {
+      "title": "Efficient deployment",
+      "description": "Quantization, inference, and multi-GPU training."
+    }
+  ],
+  "socials": [
+    { "label": "GitHub", "href": "https://github.com/Ebimsv" },
+    {
+      "label": "Google Scholar",
+      "href": "https://scholar.google.com/citations?user=1pfrUbQAAAAJ&hl=en"
+    },
+    { "label": "LinkedIn", "href": "https://www.linkedin.com/in/ebimsv/" }
+  ],
+  "resumes": [
+    {
+      "label": "Industry CV",
+      "href": "/files/Ebrahim_Mousavi_Industry_CV.pdf"
+    },
+    { "label": "Academic CV", "href": "/files/Ebrahim_Mousavi_Academic_CV.pdf" }
+  ]
+}

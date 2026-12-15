@@ -1,0 +1,131 @@
+---
+import { Picture } from "astro:assets";
+import portrait from "../assets/portrait.webp";
+import CVLinks from "../components/common/CVLinks.astro";
+import SectionHeading from "../components/common/SectionHeading.astro";
+import PageLayout from "../layouts/PageLayout.astro";
+import profile from "../data/profile.json";
+---
+
+<PageLayout>
+  <section class="intro" id="home" aria-labelledby="hero-heading">
+    <div class="intro-copy" id="about">
+      <p class="role metadata">{profile.role}</p>
+      <h1 id="hero-heading">{profile.name}</h1>
+      <p class="summary">{profile.summary}</p>
+      <CVLinks />
+    </div>
+
+    <figure class="portrait">
+      <Picture
+        src={portrait}
+        alt={`Portrait of ${profile.name}`}
+        formats={["avif"]}
+        fallbackFormat="webp"
+        widths={[360, 540, 720, 900]}
+        sizes="(min-width: 64rem) 23.75rem, (min-width: 48rem) 34vw, (min-width: 32rem) 22rem, calc(100vw - 2.5rem)"
+        width={900}
+        height={1200}
+        quality={78}
+        loading="eager"
+        fetchpriority="high"
+      />
+    </figure>
+  </section>
+
+  <section
+    class="focus-section"
+    id="expertise"
+    aria-labelledby="expertise-heading"
+    tabindex="-1"
+  >
+    <SectionHeading id="expertise-heading">
+      Research &amp; engineering
+    </SectionHeading>
+    <ul class="focus-grid">
+      {profile.focus.map(({ title, description }) => (
+        <li>
+          <h3>{title}</h3>
+          <p>{description}</p>
+        </li>
+      ))}
+    </ul>
+  </section>
+</PageLayout>
+
+<style>
+  .intro {
+    display: grid;
+    align-items: center;
+    gap: clamp(var(--space-8), 7vw, var(--space-24));
+    padding-block: clamp(var(--space-12), 8vw, var(--space-24));
+  }
+
+  .role {
+    color: var(--accent);
+    margin-block-end: var(--space-3);
+  }
+
+  h1 {
+    max-inline-size: 11ch;
+    font-size: var(--size-display);
+    letter-spacing: -0.055em;
+    font-weight: 720;
+    line-height: 0.93;
+  }
+
+  .summary {
+    max-inline-size: 42ch;
+    margin-block: var(--space-6);
+    color: var(--muted);
+    font-size: clamp(1.125rem, 1rem + 0.65vw, 1.5rem);
+    line-height: 1.43;
+  }
+
+  .portrait {
+    margin: 0;
+    inline-size: min(100%, 22rem);
+    border: var(--border-style) var(--border);
+    background: var(--surface);
+  }
+
+  .portrait :global(img) {
+    display: block;
+    inline-size: 100%;
+    block-size: auto;
+  }
+
+  .focus-section {
+    border-block-start: var(--border-style) var(--border);
+    padding-block: var(--space-8) var(--space-16);
+  }
+
+  .focus-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 14rem), 1fr));
+    gap: var(--space-6) var(--space-8);
+    list-style: none;
+    margin: var(--space-6) 0 0;
+    padding: 0;
+  }
+
+  .focus-grid h3 {
+    font-size: 1.1875rem;
+    margin-block-end: var(--space-2);
+  }
+
+  .focus-grid p {
+    color: var(--muted);
+    max-inline-size: 34ch;
+  }
+
+  @media (min-width: 48rem) {
+    .intro {
+      grid-template-columns: minmax(0, 1fr) minmax(0, 34%);
+    }
+
+    .portrait {
+      inline-size: 100%;
+    }
+  }
+</style>
