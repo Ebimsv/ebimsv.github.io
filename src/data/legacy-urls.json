@@ -82,121 +82,121 @@
     "current": "/#about",
     "kind": "fragment",
     "destination": "/#about",
-    "status": "phase-2",
-    "method": "Matching ID in the static homepage.",
-    "test": "Parse dist/index.html and verify ID."
+    "status": "phase-3",
+    "method": "Visible matching ID on the Home page; section links lead to the relevant detail pages.",
+    "test": "Check the output DOM for a unique ID and open the original fragment on desktop and mobile without JavaScript."
   },
   {
     "current": "/#contact",
     "kind": "fragment",
     "destination": "/#contact",
-    "status": "phase-2",
-    "method": "Matching ID in the static homepage.",
-    "test": "Parse dist/index.html and verify ID."
+    "status": "phase-3",
+    "method": "Visible matching ID on the Home page; section links lead to the relevant detail pages.",
+    "test": "Check the output DOM for a unique ID and open the original fragment on desktop and mobile without JavaScript."
   },
   {
     "current": "/#contact-heading",
     "kind": "fragment",
     "destination": "/#contact-heading",
-    "status": "phase-2",
-    "method": "Matching ID in the static homepage.",
-    "test": "Parse dist/index.html and verify ID."
+    "status": "phase-3",
+    "method": "Visible matching ID on the Home page; section links lead to the relevant detail pages.",
+    "test": "Check the output DOM for a unique ID and open the original fragment on desktop and mobile without JavaScript."
   },
   {
     "current": "/#expertise",
     "kind": "fragment",
     "destination": "/#expertise",
-    "status": "phase-2",
-    "method": "Matching ID in the static homepage.",
-    "test": "Parse dist/index.html and verify ID."
+    "status": "phase-3",
+    "method": "Visible matching ID on the Home page; section links lead to the relevant detail pages.",
+    "test": "Check the output DOM for a unique ID and open the original fragment on desktop and mobile without JavaScript."
   },
   {
     "current": "/#expertise-heading",
     "kind": "fragment",
     "destination": "/#expertise-heading",
-    "status": "phase-2",
-    "method": "Matching ID in the static homepage.",
-    "test": "Parse dist/index.html and verify ID."
+    "status": "phase-3",
+    "method": "Visible matching ID on the Home page; section links lead to the relevant detail pages.",
+    "test": "Check the output DOM for a unique ID and open the original fragment on desktop and mobile without JavaScript."
   },
   {
     "current": "/#hero-heading",
     "kind": "fragment",
     "destination": "/#hero-heading",
-    "status": "phase-2",
-    "method": "Matching ID in the static homepage.",
-    "test": "Parse dist/index.html and verify ID."
+    "status": "phase-3",
+    "method": "Visible matching ID on the Home page; section links lead to the relevant detail pages.",
+    "test": "Check the output DOM for a unique ID and open the original fragment on desktop and mobile without JavaScript."
   },
   {
     "current": "/#home",
     "kind": "fragment",
     "destination": "/#home",
-    "status": "phase-2",
-    "method": "Matching ID in the static homepage.",
-    "test": "Parse dist/index.html and verify ID."
+    "status": "phase-3",
+    "method": "Visible matching ID on the Home page; section links lead to the relevant detail pages.",
+    "test": "Check the output DOM for a unique ID and open the original fragment on desktop and mobile without JavaScript."
   },
   {
     "current": "/#main",
     "kind": "fragment",
     "destination": "/#main",
-    "status": "phase-2",
-    "method": "Matching ID in the static homepage.",
-    "test": "Parse dist/index.html and verify ID."
+    "status": "phase-3",
+    "method": "Visible matching ID on the Home page; section links lead to the relevant detail pages.",
+    "test": "Check the output DOM for a unique ID and open the original fragment on desktop and mobile without JavaScript."
   },
   {
     "current": "/#site-nav",
     "kind": "fragment",
-    "destination": "/",
-    "status": "planned",
-    "method": "Legacy header ID. Use an anchor at the current navigation when the final header is approved.",
-    "test": "Open the old URL with JS disabled and verify a visible destination before release."
+    "destination": "/#site-nav",
+    "status": "phase-3",
+    "method": "Visible matching ID on the Home page; section links lead to the relevant detail pages.",
+    "test": "Check the output DOM for a unique ID and open the original fragment on desktop and mobile without JavaScript."
   },
   {
     "current": "/#about-heading",
     "kind": "fragment",
-    "destination": "/about/",
-    "status": "planned",
-    "method": "Add a legacy anchor to the home summary and link to About.",
-    "test": "Open the old URL with JS disabled and verify a visible destination before release."
+    "destination": "/#about-heading",
+    "status": "phase-3",
+    "method": "Visible matching ID on the Home page; section links lead to the relevant detail pages.",
+    "test": "Check the output DOM for a unique ID and open the original fragment on desktop and mobile without JavaScript."
   },
   {
     "current": "/#projects",
     "kind": "fragment",
-    "destination": "/projects/",
-    "status": "planned",
-    "method": "Keep a home summary anchor with a link to Projects.",
-    "test": "Open the old URL with JS disabled and verify a visible destination before release."
+    "destination": "/#projects",
+    "status": "phase-3",
+    "method": "Visible matching ID on the Home page; section links lead to the relevant detail pages.",
+    "test": "Check the output DOM for a unique ID and open the original fragment on desktop and mobile without JavaScript."
   },
   {
     "current": "/#projects-heading",
     "kind": "fragment",
-    "destination": "/projects/",
-    "status": "planned",
-    "method": "Preserve an alias at the home summary heading.",
-    "test": "Open the old URL with JS disabled and verify a visible destination before release."
+    "destination": "/#projects-heading",
+    "status": "phase-3",
+    "method": "Visible matching ID on the Home page; section links lead to the relevant detail pages.",
+    "test": "Check the output DOM for a unique ID and open the original fragment on desktop and mobile without JavaScript."
   },
   {
     "current": "/#experience",
     "kind": "fragment",
-    "destination": "/about/#experience",
-    "status": "planned",
-    "method": "Keep a home anchor to the experience summary or a fallback link.",
-    "test": "Open the old URL with JS disabled and verify a visible destination before release."
+    "destination": "/#experience",
+    "status": "phase-3",
+    "method": "Visible matching ID on the Home page; section links lead to the relevant detail pages.",
+    "test": "Check the output DOM for a unique ID and open the original fragment on desktop and mobile without JavaScript."
   },
   {
     "current": "/#research",
     "kind": "fragment",
-    "destination": "/research/",
-    "status": "planned",
-    "method": "Keep a home summary anchor with a link to Research.",
-    "test": "Open the old URL with JS disabled and verify a visible destination before release."
+    "destination": "/#research",
+    "status": "phase-3",
+    "method": "Visible matching ID on the Home page; section links lead to the relevant detail pages.",
+    "test": "Check the output DOM for a unique ID and open the original fragment on desktop and mobile without JavaScript."
   },
   {
     "current": "/#research-heading",
     "kind": "fragment",
-    "destination": "/research/",
-    "status": "planned",
-    "method": "Preserve an alias at the home summary heading.",
-    "test": "Open the old URL with JS disabled and verify a visible destination before release."
+    "destination": "/#research-heading",
+    "status": "phase-3",
+    "method": "Visible matching ID on the Home page; section links lead to the relevant detail pages.",
+    "test": "Check the output DOM for a unique ID and open the original fragment on desktop and mobile without JavaScript."
   },
   {
     "current": "/files/CV_Mousavi_Job.pdf",

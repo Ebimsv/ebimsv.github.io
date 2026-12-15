@@ -1,0 +1,30 @@
+---
+import type { teaching } from "../../data/portfolio";
+import TextLink from "../common/TextLink.astro";
+
+interface Props {
+  course: (typeof teaching.courses)[number];
+}
+const { course } = Astro.props;
+---
+
+<article class="entry" id={course.id}>
+  <p class="metadata entry-meta">Public course material</p>
+  <h3>{course.title}</h3>
+  <p>{course.description}</p>
+  <dl class="entry-details">
+    <dt>Audience</dt>
+    <dd>{course.audience}</dd>
+    {course.prerequisites && (
+      <>
+        <dt>Prerequisites</dt>
+        <dd>{course.prerequisites}</dd>
+      </>
+    )}
+    <dt>Topics</dt>
+    <dd>{course.topics.join(" · ")}</dd>
+    <dt>Learning outcome</dt>
+    <dd>{course.outcome}</dd>
+  </dl>
+  <TextLink href={course.repository}>{course.title} repository</TextLink>
+</article>

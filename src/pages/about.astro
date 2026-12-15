@@ -1,0 +1,112 @@
+---
+import CVLinks from "../components/common/CVLinks.astro";
+import SocialLinks from "../components/common/SocialLinks.astro";
+import TextLink from "../components/common/TextLink.astro";
+import PageHeading from "../components/portfolio/PageHeading.astro";
+import PortfolioSection from "../components/portfolio/PortfolioSection.astro";
+import { career, getPortfolio, monthLabel, teaching } from "../data/portfolio";
+import { profile } from "../data/profile";
+import PageLayout from "../layouts/PageLayout.astro";
+
+const { focus } = await getPortfolio();
+const title = "About";
+const description =
+  "Ebrahim Mousavi’s engineering experience, education, and work across generative AI, research, and technical teaching.";
+---
+
+<PageLayout title={`${title} | ${profile.name}`} {description}>
+  <PageHeading {title} description={profile.biography}>
+    <p class="metadata">{profile.location}</p>
+    <CVLinks />
+  </PageHeading>
+
+  <PortfolioSection id="experience" title="Industry experience">
+    <ol class="entry-list timeline">
+      {career.experience.map((entry) => (
+        <li id={entry.id} class="entry">
+          <p class="metadata">
+            {!entry.end && "Started "}
+            <time datetime={entry.start}>{monthLabel(entry.start)}</time>
+            {entry.end && (
+              <>
+                {" "}
+                – <time datetime={entry.end}>{monthLabel(entry.end)}</time>
+              </>
+            )}
+          </p>
+          <h3>{entry.role}</h3>
+          <p class="entry-secondary">{entry.organization}</p>
+          <p>{entry.description}</p>
+          {entry.technologies.length > 0 && (
+            <p class="entry-secondary">{entry.technologies.join(" · ")}</p>
+          )}
+        </li>
+      ))}
+    </ol>
+  </PortfolioSection>
+
+  <PortfolioSection id="education" title="Education">
+    <ol class="entry-list timeline">
+      {career.education.map((entry) => (
+        <li id={entry.id} class="entry">
+          <p class="metadata">
+            <time datetime={entry.start}>{monthLabel(entry.start)}</time>
+            {entry.end && (
+              <>
+                {" "}
+                – <time datetime={entry.end}>{monthLabel(entry.end)}</time>
+              </>
+            )}
+          </p>
+          <h3>{entry.degree}</h3>
+          <p>
+            {entry.institution}
+            {entry.focus && ` · ${entry.focus}`}
+          </p>
+          <p class="entry-secondary">
+            Thesis: <cite>{entry.thesis}</cite>
+          </p>
+        </li>
+      ))}
+    </ol>
+  </PortfolioSection>
+
+  <PortfolioSection
+    id="technical-focus"
+    title="Technical expertise"
+    link={{ href: "/research/#interests", label: "Research interests" }}
+  >
+    <ul class="entry-list">
+      {focus.map(({ title, description, link }) => (
+        <li class="entry">
+          <h3>{title}</h3>
+          <p>{description}</p>
+          <TextLink href={link.href}>{link.label}</TextLink>
+        </li>
+      ))}
+    </ul>
+  </PortfolioSection>
+
+  <PortfolioSection
+    id="teaching"
+    title="Teaching & mentoring"
+    link={{ href: "/teaching/", label: "Teaching and courses" }}
+  >
+    <p>{teaching.mentoring.description}</p>
+  </PortfolioSection>
+
+  <PortfolioSection
+    id="profiles"
+    title="Professional profiles"
+    link={{ href: "/cv/", label: "CV details" }}
+  >
+    <SocialLinks />
+  </PortfolioSection>
+</PageLayout>
+
+<style>
+  .timeline {
+    padding-inline-start: var(--space-4);
+    border-inline-start: var(--border-style) var(--border);
+  }
+</style>

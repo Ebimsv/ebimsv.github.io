@@ -1,6 +1,8 @@
 ---
 import Container from "../common/Container.astro";
 import SocialLinks from "../common/SocialLinks.astro";
+import TextLink from "../common/TextLink.astro";
+import { profile } from "../../data/profile";
 ---
 
 <footer
@@ -10,25 +12,43 @@ import SocialLinks from "../common/SocialLinks.astro";
   tabindex="-1"
 >
   <Container class="footer-row">
-    <h2 id="contact-heading">Connect</h2>
-    <SocialLinks />
+    <div class="footer-intro">
+      <h2 id="contact-heading" class="section-heading">
+        Get in touch
+      </h2>
+      <p>{profile.collaboration}</p>
+      <TextLink href={`mailto:${profile.email}`}>{profile.email}</TextLink>
+    </div>
+    <div class="footer-links">
+      <SocialLinks />
+      <TextLink href="/cv/">Academic and industry CVs</TextLink>
+    </div>
   </Container>
 </footer>
 
 <style>
   .site-footer {
     border-block-start: var(--border-style) var(--border);
-    padding-block: var(--space-6);
+    background: var(--surface);
+    padding-block: var(--space-12);
   }
 
   .site-footer :global(.footer-row) {
-    display: flex;
-    flex-wrap: wrap;
-    align-items: baseline;
-    gap: var(--space-3) var(--space-8);
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 21rem), 1fr));
+    gap: var(--space-8);
+    align-items: end;
   }
 
-  h2 {
-    font-size: var(--size-body);
+  .footer-intro,
+  .footer-links {
+    display: grid;
+    gap: var(--space-3);
+    justify-items: start;
+  }
+
+  p {
+    max-inline-size: 44ch;
+    color: var(--muted);
   }
 </style>

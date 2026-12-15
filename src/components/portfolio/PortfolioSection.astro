@@ -1,0 +1,87 @@
+---
+import SectionHeading from "../common/SectionHeading.astro";
+import TextLink from "../common/TextLink.astro";
+
+interface Props {
+  id: string;
+  title: string;
+  headingId?: string;
+  description?: string;
+  link?: { href: string; label: string };
+}
+const {
+  id,
+  title,
+  headingId = `${id}-heading`,
+  description,
+  link,
+} = Astro.props;
+---
+
+<section
+  id={id}
+  class="portfolio-section"
+  aria-labelledby={headingId}
+  tabindex="-1"
+>
+  <div class="section-intro">
+    <SectionHeading id={headingId}>{title}</SectionHeading>
+    {description && <p>{description}</p>}
+    {link && (
+      <TextLink href={link.href}>
+        {link.label}{" "}
+        <svg
+          class="section-arrow"
+          viewBox="0 0 16 16"
+          width="13"
+          height="13"
+          aria-hidden="true"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="1.5"
+        >
+          <path d="M2 8h11m-4-4 4 4-4 4" />
+        </svg>
+      </TextLink>
+    )}
+  </div>
+  <div class="section-content">
+    <slot />
+  </div>
+</section>
+
+<style>
+  .portfolio-section {
+    display: grid;
+    gap: var(--space-6);
+    border-block-start: var(--border-style) var(--border);
+    padding-block: clamp(var(--space-8), 6vw, var(--space-16));
+  }
+
+  .section-intro {
+    display: grid;
+    gap: var(--space-3);
+    align-content: start;
+    justify-items: start;
+  }
+
+  .section-intro p {
+    color: var(--muted);
+    max-inline-size: 38ch;
+  }
+
+  .section-arrow {
+    vertical-align: -0.07em;
+  }
+
+  .section-content {
+    min-inline-size: 0;
+  }
+
+  @media (min-width: 48rem) {
+    .portfolio-section {
+      grid-template-columns: minmax(0, 17rem) minmax(0, 1fr);
+      gap: clamp(var(--space-8), 6vw, var(--space-24));
+    }
+  }
+</style>

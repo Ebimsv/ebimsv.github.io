@@ -1,0 +1,52 @@
+---
+import TextLink from "../components/common/TextLink.astro";
+import CourseSummary from "../components/portfolio/CourseSummary.astro";
+import PageHeading from "../components/portfolio/PageHeading.astro";
+import PortfolioSection from "../components/portfolio/PortfolioSection.astro";
+import { getPortfolio, teaching } from "../data/portfolio";
+import { profile } from "../data/profile";
+import PageLayout from "../layouts/PageLayout.astro";
+
+const { instruction } = await getPortfolio();
+const title = "Teaching";
+const description =
+  "Graduate machine learning instruction, public AI course material, technical tutorials, and mentoring.";
+---
+
+<PageLayout title={`${title} | ${profile.name}`} {description}>
+  <PageHeading {title} {description} />
+
+  <PortfolioSection id="instruction" title="Teaching experience">
+    <ol class="entry-list">
+      {instruction.map(({ title, organization, description, course }) => (
+        <li class="entry">
+          <p class="metadata">{organization}</p>
+          <h3>{title}</h3>
+          <p>{description}</p>
+          <TextLink href={`#${course.id}`}>{course.title} details</TextLink>
+        </li>
+      ))}
+    </ol>
+  </PortfolioSection>
+  <PortfolioSection id="courses" title="Courses">
+    {teaching.courses.map((course) => (
+      <CourseSummary {course} />
+    ))}
+  </PortfolioSection>
+  <PortfolioSection
+    id="tutorials"
+    title="Tutorials"
+    link={{
+      href: profile.socials.medium.href,
+      label: "Read tutorials on Medium",
+    }}
+  >
+    <p>
+      Read selected tutorials on inference, attention, and tooling in the{" "}
+      <TextLink href="/#writing">technical writing section</TextLink>.
+    </p>
+  </PortfolioSection>
+  <PortfolioSection id="mentoring" title="Mentoring">
+    <p>{teaching.mentoring.description}</p>
+  </PortfolioSection>
+</PageLayout>

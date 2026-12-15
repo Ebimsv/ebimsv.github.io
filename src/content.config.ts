@@ -17,11 +17,19 @@ export const collections = {
     schema: seriesSchema,
   }),
   projects: defineCollection({
-    loader: glob({ base: "./src/content", pattern: "projects/**/*.md" }),
+    loader: glob({
+      base: "./src/content",
+      pattern: "projects/**/*.md",
+      generateId: ({ entry }) => entry,
+    }),
     schema: projectSchema,
   }),
   research: defineCollection({
-    loader: glob({ base: "./src/content", pattern: "research/**/*.md" }),
+    loader: glob({
+      base: "./src/content",
+      pattern: "research/**/*.md",
+      generateId: ({ entry }) => entry,
+    }),
     schema: publicationSchema,
   }),
 };

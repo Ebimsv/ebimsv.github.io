@@ -1,4 +1,4 @@
-import profile from "./profile.json";
+import { profile } from "./profile";
 
 export const site = {
   name: profile.name,
@@ -10,6 +10,11 @@ export const site = {
 
 export const navigation = [
   { href: "/", label: "Home" },
-  { href: "/#expertise", label: "Research & engineering" },
-  { href: "/#contact", label: "Connect" },
+  { href: "/about/", label: "About" },
+  { href: "/projects/", label: "Projects" },
+  { href: "/research/", label: "Research" },
+  { href: "/#writing", label: "Writing" },
+  { href: "/teaching/", label: "Teaching" },
+  { href: "/#contact", label: "Contact" },
+  { href: "/cv/", label: "CV" },
 ] as const;

@@ -1,0 +1,77 @@
+---
+import Button from "../components/common/Button.astro";
+import TextLink from "../components/common/TextLink.astro";
+import PageHeading from "../components/portfolio/PageHeading.astro";
+import { profile } from "../data/profile";
+import PageLayout from "../layouts/PageLayout.astro";
+
+const title = "Curriculum vitae";
+const description =
+  "Download Ebrahim Mousavi’s academic CV for research applications or industry CV for AI engineering opportunities.";
+---
+
+<PageLayout title={`${title} | ${profile.name}`} {description}>
+  <PageHeading {title} {description} />
+  <div class="resume-grid">
+    {profile.resumes.map(
+      ({ id, label, description, audience, href, bytes }) => (
+        <section class="resume" id={id} aria-labelledby={`${id}-heading`}>
+          <h2 class="section-heading" id={`${id}-heading`}>
+            {label}
+          </h2>
+          <p>{description}</p>
+          <p class="entry-secondary">{audience}</p>
+          <div class="download">
+            <Button
+              {href}
+              download
+              variant={id === "academic" ? "primary" : "secondary"}
+            >
+              Download {label}
+            </Button>
+            <span class="metadata">PDF · {Math.round(bytes / 1000)} kB</span>
+          </div>
+        </section>
+      ),
+    )}
+  </div>
+  <p class="more">
+    Browse the{" "}
+    <TextLink href="/about/#experience">experience timeline</TextLink> or{" "}
+    <TextLink href="/research/">research publications</TextLink> on the site.
+  </p>
+</PageLayout>
+
+<style>
+  .resume-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 22rem), 1fr));
+    gap: var(--space-8);
+  }
+
+  .resume {
+    border-block-start: var(--border-style) var(--border);
+    padding-block: var(--space-6);
+    display: grid;
+    grid-template-rows: auto auto 1fr auto;
+    gap: var(--space-3);
+  }
+
+  .resume p {
+    max-inline-size: 46ch;
+  }
+
+  .download {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--space-3);
+    margin-block-start: var(--space-2);
+  }
+
+  .more {
+    border-block-start: var(--border-style) var(--border);
+    margin-block-start: var(--space-6);
+    padding-block: var(--space-6) var(--space-12);
+  }
+</style>

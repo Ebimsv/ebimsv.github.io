@@ -1,6 +1,6 @@
 # Ebrahim Mousavi · Website
 
-An Astro website with static HTML, native browser controls, and file-based content. This branch contains the Phase 2 design sample at `/`. The GitHub Pages site continues to use the approved baseline on `main`.
+An Astro website with static HTML, native browser controls, and file-based content. The development branch includes Home, About, Projects, Research, Teaching, CV, and individual project case studies. The GitHub Pages site continues to use the approved baseline on `main`.
 
 ## Local development
 
@@ -28,16 +28,16 @@ Open the localhost URL printed by Astro, typically `http://127.0.0.1:4321/`. To 
 
 ## Structure
 
-- `src/pages/` maps URL paths to static pages. Phase 2 exposes only the design sample.
+- `src/pages/` maps URL paths to static pages, including generated project case-study routes.
 - `src/layouts/` provides document metadata, the shared shell, text direction, and page width.
-- `src/components/common/` contains semantic UI and CV links. `src/components/layout/` owns document, navigation, and theme controls.
+- `src/components/common/` contains semantic UI and CV links. `src/components/layout/` owns document, navigation, and theme controls. `src/components/portfolio/` renders the editorial sections and summaries.
 - `src/styles/` contains the semantic CSS tokens and shared styles. `src/assets/` contains source assets transformed in the build.
-- `src/data/` owns profile and navigation data, content schemas, and the legacy URL registry. `src/content/` is the source of future Markdown collections.
+- `src/data/` owns profile, career, education, teaching, and featured writing data, plus validation and the legacy URL registry. `src/content/` holds project case studies and publication records.
 - `public/` contains stable legacy URL assets and public licenses. Existing CSS, JS, and the former README remain accessible at their original paths.
 - `tests/` covers contracts on source and static output. `.github/workflows/` contains checks and the disabled deployment template.
 
 ## Branch and deployment
 
-Develop on `feature/astro-redesign`. Pull requests and pushes to that branch run checks with read-only repository permissions. `deploy-pages.yml.disabled` is a future manual workflow restricted to `main` and has no effect in its current filename. Do not enable it or change Pages settings until deployment is approved. The sample emits `noindex, nofollow` even in the production build.
+Develop on `feature/astro-redesign`. Pull requests and pushes to that branch run checks with read-only repository permissions. `deploy-pages.yml.disabled` is a future manual workflow restricted to `main` and has no effect in its current filename. Do not enable it or change Pages settings until deployment is approved. The development portfolio emits `noindex, nofollow` even when built for production. The published release must explicitly enable indexing on public pages and revise the release checks in the approved deployment phase.
 
-See [the foundation guide](docs/foundation.md) for design tokens, content and publishing contracts, compatibility, and future cutover steps.
+See the [foundation guide](docs/foundation.md) for design tokens, publishing contracts, compatibility, and the release gate. See the [portfolio guide](docs/portfolio.md) for content editing and relationship checks.

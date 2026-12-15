@@ -1,0 +1,49 @@
+---
+interface Props {
+  current: string;
+  parent?: { label: string; href: string };
+}
+const { current, parent } = Astro.props;
+---
+
+<nav class="breadcrumb" aria-label="Breadcrumb">
+  <ol>
+    <li>
+      <a href="/">Home</a>
+    </li>
+    {parent && (
+      <li>
+        <span aria-hidden="true">/</span>
+        <a href={parent.href}>{parent.label}</a>
+      </li>
+    )}
+    <li aria-current="page">
+      <span aria-hidden="true">/</span>
+      {current}
+    </li>
+  </ol>
+</nav>
+
+<style>
+  ol {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-2);
+    padding: 0;
+    margin: 0;
+    list-style: none;
+    font-size: var(--size-small);
+    color: var(--muted);
+  }
+  li {
+    display: inline-flex;
+    align-items: baseline;
+    gap: var(--space-2);
+  }
+  a {
+    color: inherit;
+  }
+  a:hover {
+    color: var(--accent);
+  }
+</style>

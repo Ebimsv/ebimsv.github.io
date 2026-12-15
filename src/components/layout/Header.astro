@@ -6,7 +6,7 @@ import Navigation from "./Navigation.astro";
 import ThemeToggle from "./ThemeToggle.astro";
 ---
 
-<header class="site-header">
+<header class="site-header" id="site-nav">
   <Container class="header-row">
     <a class="brand" href="/">
       {site.name}
@@ -52,14 +52,14 @@ import ThemeToggle from "./ThemeToggle.astro";
   .header-actions {
     display: flex;
     align-items: center;
-    gap: var(--space-3);
+    gap: var(--space-2);
   }
 
   .desktop-navigation {
     display: none;
   }
 
-  @media (min-width: 48rem) {
+  @media (min-width: 64rem) {
     .desktop-navigation {
       display: block;
     }

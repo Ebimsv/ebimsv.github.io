@@ -1,0 +1,51 @@
+---
+import type { CollectionEntry } from "astro:content";
+import TextLink from "../common/TextLink.astro";
+
+interface Props {
+  project: CollectionEntry<"projects">["data"];
+  concise?: boolean;
+}
+const { project, concise = false } = Astro.props;
+const href = `/projects/${project.slug}/`;
+---
+
+<article id={concise ? undefined : project.id} class="entry">
+  <p class="metadata entry-meta">
+    {project.category} ·{" "}
+    {project.status === "public-repository"
+      ? "Public repository"
+      : "Project summary"}
+  </p>
+  <h3>
+    {project.caseStudy ? (
+      <a class="heading-link" href={href}>
+        {project.title}
+      </a>
+    ) : (
+      project.title
+    )}
+  </h3>
+  <p>{project.description}</p>
+  <dl class="entry-details">
+    <dt>Problem</dt>
+    <dd>{project.problem}</dd>
+    <dt>Contribution</dt>
+    <dd>{project.contribution}</dd>
+    {project.technologies.length > 0 && (
+      <>
+        <dt>Tools</dt>
+        <dd>{project.technologies.join(" · ")}</dd>
+      </>
+    )}
+  </dl>
+  {!concise && project.links.length > 0 && (
+    <ul class="inline-list">
+      {project.links.slice(0, 1).map((link) => (
+        <li>
+          <TextLink href={link.href}>{link.label}</TextLink>
+        </li>
+      ))}
+    </ul>
+  )}
+</article>

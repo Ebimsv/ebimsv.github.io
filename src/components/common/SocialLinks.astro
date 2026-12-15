@@ -1,10 +1,17 @@
 ---
-import profile from "../../data/profile.json";
+import { profile } from "../../data/profile";
 import TextLink from "./TextLink.astro";
+interface Props {
+  profiles?: (keyof typeof profile.socials)[];
+}
+const { profiles } = Astro.props;
+const links = profiles
+  ? profiles.map((id) => profile.socials[id])
+  : Object.values(profile.socials);
 ---
 
 <ul class="social-links" aria-label="Professional profiles">
-  {profile.socials.map(({ href, label }) => (
+  {links.map(({ href, label }) => (
     <li>
       <TextLink href={href}>
         {label}

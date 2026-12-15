@@ -1,0 +1,53 @@
+---
+import type { CollectionEntry } from "astro:content";
+import TextLink from "../common/TextLink.astro";
+
+interface Props {
+  publication: CollectionEntry<"research">["data"];
+  concise?: boolean;
+}
+const { publication, concise = false } = Astro.props;
+const href = publication.doi
+  ? `https://doi.org/${publication.doi}`
+  : publication.arxiv
+    ? `https://arxiv.org/abs/${publication.arxiv}`
+    : publication.url;
+const status = {
+  published: "Journal article",
+  preprint: "Preprint",
+  "in-preparation": "In preparation",
+}[publication.status];
+---
+
+<article id={concise ? undefined : publication.id} class="entry">
+  <p class="metadata entry-meta">
+    {status} · {publication.year}
+  </p>
+  <h3>
+    {href ? (
+      <a class="heading-link" href={href}>
+        {publication.title}
+      </a>
+    ) : (
+      publication.title
+    )}
+  </h3>
+  <p class="entry-secondary">{publication.authors.join(", ")}</p>
+  {publication.venue && (
+    <p class="entry-secondary">
+      <cite>{publication.venue}</cite>
+      {publication.details && ` · ${publication.details}`}
+      {publication.onlineYear && ` · Online ${publication.onlineYear}`}
+    </p>
+  )}
+  {!concise && <p>{publication.description}</p>}
+  {!concise && href && (
+    <TextLink href={href}>
+      {publication.doi
+        ? `DOI ${publication.doi}`
+        : publication.arxiv
+          ? `arXiv:${publication.arxiv}`
+          : "Publication source"}
+    </TextLink>
+  )}
+</article>

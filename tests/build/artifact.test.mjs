@@ -1,8 +1,10 @@
 import assert from "node:assert/strict";
 import { createHash } from "node:crypto";
 import { readdir, readFile, stat } from "node:fs/promises";
+import { relative } from "node:path";
 import test from "node:test";
-import { URL } from "node:url";
+import { fileURLToPath, URL } from "node:url";
+import { gzipSync } from "node:zlib";
 import { parse } from "parse5";
 
 const output = new URL("../../dist/", import.meta.url);
@@ -12,8 +14,23 @@ const registry = JSON.parse(
     "utf8",
   ),
 );
+const profile = JSON.parse(
+  await readFile(
+    new URL("../../src/data/profile.json", import.meta.url),
+    "utf8",
+  ),
+);
 const origin = new URL("https://ebimsv.github.io");
-const home = parse(await readFile(new URL("index.html", output), "utf8"));
+const expectedPages = [
+  "/",
+  "/about/",
+  "/projects/",
+  "/projects/llm-lab/",
+  "/projects/facial-age-estimation/",
+  "/research/",
+  "/teaching/",
+  "/cv/",
+];
 
 function* descendants(node) {
   yield node;
@@ -21,7 +38,15 @@ function* descendants(node) {
 }
 
 function attribute(node, name) {
-  return node.attrs?.find((item) => item.name === name)?.value;
+  return node?.attrs?.find((item) => item.name === name)?.value;
+}
+
+function text(node) {
+  return [...descendants(node)]
+    .filter((child) => child.nodeName === "#text")
+    .map((child) => child.value)
+    .join("")
+    .trim();
 }
 
 function staticFile(pathname) {
@@ -29,43 +54,105 @@ function staticFile(pathname) {
   return new URL(pathname.endsWith("/") ? `${path}index.html` : path, output);
 }
 
-const elements = [...descendants(home)].filter((node) => node.tagName);
-const ids = elements.map((node) => attribute(node, "id")).filter(Boolean);
+const pages = new Map(
+  await Promise.all(
+    expectedPages.map(async (path) => {
+      const document = parse(await readFile(staticFile(path), "utf8"));
+      const elements = [...descendants(document)].filter(
+        (node) => node.tagName,
+      );
+      const ids = elements.map((node) => attribute(node, "id")).filter(Boolean);
+      return [path, { elements, ids }];
+    }),
+  ),
+);
+const files = await readdir(output, { recursive: true, withFileTypes: true });
 
-test("the sample is static, not indexable, and uses the production canonical", async () => {
-  assert.equal(new Set(ids).size, ids.length, "IDs must be unique");
-  assert.equal(
-    elements
-      .find((node) => node.tagName === "main")
-      ?.attrs.find((attr) => attr.name === "id")?.value,
-    "main",
-  );
-  assert.match(
-    attribute(
-      elements.find((node) => attribute(node, "name") === "robots"),
-      "content",
-    ),
-    /\bnoindex\b/,
-  );
-  assert.equal(
-    attribute(
-      elements.find((node) => attribute(node, "rel") === "canonical"),
-      "href",
-    ),
-    origin.href,
-  );
-  assert.ok(
-    elements.some((node) => node.tagName === "details"),
-    "mobile navigation must have a native disclosure",
-  );
-
-  const files = await readdir(output, { recursive: true, withFileTypes: true });
-  const html = files.filter(
-    (file) => file.isFile() && file.name.endsWith(".html"),
-  );
+test("all expected pages are static and unindexable, with unique metadata and semantic headings", () => {
+  const titles = new Set();
+  const descriptions = new Set();
+  for (const [path, { elements, ids }] of pages) {
+    assert.equal(new Set(ids).size, ids.length, `${path}: IDs must be unique`);
+    assert.equal(
+      elements.filter((node) => node.tagName === "main").length,
+      1,
+      path,
+    );
+    assert.equal(
+      attribute(
+        elements.find((node) => node.tagName === "main"),
+        "id",
+      ),
+      "main",
+      path,
+    );
+    assert.equal(
+      elements.filter((node) => node.tagName === "h1").length,
+      1,
+      path,
+    );
+    assert.equal(
+      attribute(
+        elements.find((node) => node.tagName === "html"),
+        "lang",
+      ),
+      "en",
+      path,
+    );
+    assert.ok(
+      elements.some((node) => node.tagName === "details"),
+      `${path}: native mobile menu`,
+    );
+    const metadata = (key) =>
+      attribute(
+        elements.find(
+          (node) =>
+            attribute(node, "name") === key ||
+            attribute(node, "property") === key,
+        ),
+        "content",
+      );
+    assert.match(metadata("robots"), /\bnoindex\b/, path);
+    const canonical = new URL(path, origin).href;
+    assert.equal(
+      attribute(
+        elements.find((node) => attribute(node, "rel") === "canonical"),
+        "href",
+      ),
+      canonical,
+      path,
+    );
+    assert.equal(metadata("og:url"), canonical, path);
+    const title = text(elements.find((node) => node.tagName === "title"));
+    const description = metadata("description");
+    assert.ok(title && description, path);
+    assert.equal(metadata("og:title"), title, path);
+    assert.equal(metadata("twitter:title"), title, path);
+    assert.equal(metadata("og:description"), description, path);
+    assert.equal(metadata("twitter:description"), description, path);
+    assert.ok(
+      metadata("og:image") &&
+        metadata("twitter:image") &&
+        metadata("twitter:card"),
+      path,
+    );
+    assert.ok(!titles.has(title), `Duplicate title: ${title}`);
+    assert.ok(
+      !descriptions.has(description),
+      `Duplicate description: ${description}`,
+    );
+    titles.add(title);
+    descriptions.add(description);
+  }
+  const html = files
+    .filter((file) => file.isFile() && file.name.endsWith(".html"))
+    .map(({ parentPath, name }) =>
+      relative(fileURLToPath(output), `${parentPath}/${name}`),
+    )
+    .sort();
   assert.deepEqual(
-    html.map(({ name }) => name),
-    ["index.html"],
+    html,
+    expectedPages.map((path) => `${path.slice(1)}index.html`).sort(),
   );
   assert.equal(
     files.some((file) =>
@@ -83,11 +170,23 @@ test("the sample is static, not indexable, and uses the production canonical", a
   );
 });
 
-test("public compatibility assets are byte-for-byte unchanged and live fragments exist", async () => {
+test("all 15 legacy fragments point to real Home content and compatibility assets are unchanged", async () => {
+  const { elements, ids } = pages.get("/");
+  const fragments = registry.filter(({ kind }) => kind === "fragment");
+  assert.equal(fragments.length, 15);
+  assert.equal(new Set(fragments.map(({ current }) => current)).size, 15);
   for (const { current, kind, status, sha256 } of registry) {
-    if (status !== "phase-2") continue;
     if (kind === "fragment") {
-      assert.ok(ids.includes(new URL(current, origin).hash.slice(1)), current);
+      assert.equal(status, "phase-3", current);
+      const id = new URL(current, origin).hash.slice(1);
+      assert.ok(ids.includes(id), current);
+      const target = elements.find((node) => attribute(node, "id") === id);
+      assert.ok(text(target), current);
+      assert.equal(attribute(target, "hidden"), undefined, current);
+      continue;
+    }
+    if (kind === "historical") {
+      await assert.rejects(stat(staticFile(current)), { code: "ENOENT" });
       continue;
     }
     const bytes = await readFile(staticFile(current));
@@ -97,30 +196,50 @@ test("public compatibility assets are byte-for-byte unchanged and live fragments
         sha256,
         current,
       );
-    if (kind === "cv")
+    if (kind === "cv") {
       assert.equal(bytes.subarray(0, 5).toString(), "%PDF-", current);
+      assert.equal(
+        bytes.length,
+        profile.resumes.find(({ href }) => href === current)?.bytes,
+        current,
+      );
+    }
   }
 });
 
-test("in-site links and the supported image, font, and script assets resolve", async () => {
+test("in-site links, deep fragments, image and font assets resolve from every page", async () => {
   const assets = new Set();
-  for (const node of elements) {
-    for (const name of ["href", "src", "srcset"]) {
-      const attr = attribute(node, name);
-      if (!attr) continue;
-      const urls =
-        name === "srcset"
+  for (const [path, { elements }] of pages) {
+    for (const node of elements) {
+      for (const name of ["href", "src", "srcset", "content"]) {
+        if (
+          name === "content" &&
+          !["og:image", "twitter:image"].includes(
+            attribute(node, "property") ?? attribute(node, "name"),
+          )
+        )
+          continue;
+        const attr = attribute(node, name);
+        if (!attr) continue;
+        for (const link of name === "srcset"
           ? attr.split(",").map((item) => item.trim().split(/\s+/)[0])
-          : [attr];
-      for (const link of urls) {
-        const url = new URL(link, origin);
-        if (url.origin !== origin.origin) continue;
-        if (url.hash) assert.ok(ids.includes(url.hash.slice(1)), link);
-        assets.add(url.pathname);
+          : [attr]) {
+          const url = new URL(link, new URL(path, origin));
+          if (url.origin !== origin.origin) continue;
+          if (url.hash) {
+            const dest = url.pathname.replace(/index\.html$/, "");
+            assert.ok(
+              pages
+                .get(dest)
+                ?.ids.includes(decodeURIComponent(url.hash.slice(1))),
+              `${path} → ${link}`,
+            );
+          }
+          assets.add(url.pathname);
+        }
       }
     }
   }
-
   for (const asset of assets) {
     const file = staticFile(asset);
     assert.ok((await stat(file)).isFile(), asset);
@@ -130,17 +249,27 @@ test("in-site links and the supported image, font, and script assets resolve", a
       assert.ok((await stat(staticFile(resource))).isFile(), resource);
     }
   }
-
   const responsive = [...assets].filter((asset) =>
     /\.(?:avif|webp)$/.test(asset),
   );
   assert.ok(responsive.some((asset) => asset.endsWith(".avif")));
   assert.ok(responsive.some((asset) => asset.endsWith(".webp")));
-  const sizes = await Promise.all(
-    responsive.map(async (asset) => (await stat(staticFile(asset))).size),
-  );
-  assert.ok(
-    Math.max(...sizes) <= 150_000,
-    "generated portrait variants should stay below 150 KB",
-  );
+  for (const image of responsive)
+    assert.ok((await stat(staticFile(image))).size <= 150_000, image);
+});
+
+test("initial JavaScript stays within the 30 KB gzip budget on every page", async () => {
+  for (const [path, { elements }] of pages) {
+    let bytes = 0;
+    for (const script of elements.filter((node) => node.tagName === "script")) {
+      const source = attribute(script, "src");
+      const code = source
+        ? await readFile(
+            staticFile(new URL(source, new URL(path, origin)).pathname),
+          )
+        : text(script);
+      bytes += gzipSync(code).length;
+    }
+    assert.ok(bytes <= 30_000, `${path}: ${bytes} bytes`);
+  }
 });
