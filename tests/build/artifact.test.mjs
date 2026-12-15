@@ -2,10 +2,12 @@ import assert from "node:assert/strict";
 import { createHash } from "node:crypto";
 import { readdir, readFile, stat } from "node:fs/promises";
 import { relative } from "node:path";
+import process from "node:process";
 import test from "node:test";
 import { fileURLToPath, URL } from "node:url";
 import { gzipSync } from "node:zlib";
 import { parse } from "parse5";
+import { getSiteOrigin } from "../../src/data/site-origin.ts";
 import { readWriting } from "../../scripts/writing-files.ts";
 import {
   archivePageSize,
@@ -28,7 +30,7 @@ const profile = JSON.parse(
     "utf8",
   ),
 );
-const origin = new URL("https://ebimsv.github.io");
+const origin = new URL(getSiteOrigin());
 const expectedPages = [
   "/",
   "/about/",
@@ -38,6 +40,7 @@ const expectedPages = [
   "/research/",
   "/teaching/",
   "/cv/",
+  "/contact/",
   "/writing/",
   "/writing/series/",
   "/writing/archive/",
@@ -323,4 +326,35 @@ test("initial JavaScript stays within the 30 KB gzip budget on every page", asyn
     }
     assert.ok(bytes <= 30_000, `${path}: ${bytes} bytes`);
   }
+});
+
+test("contact provides public profile fallback and safe default form markup", async () => {
+  const { elements } = pages.get("/contact/");
+  const form = elements.find((node) => node.tagName === "form");
+  const fallback = elements.find(
+    (node) => attribute(node, "href") === `mailto:${profile.email}`,
+  );
+  assert.ok(form && fallback);
+  assert.ok(
+    elements.some(
+      (node) =>
+        node.tagName === "h2" && text(node) === "Consulting & collaboration",
+    ),
+  );
+
+  assert.equal(attribute(form, "method"), "post");
+  assert.equal(attribute(form, "data-recipient"), profile.email);
+  if (!process.env.CONTACT_FORMSPREE_ID)
+    assert.equal(attribute(form, "data-endpoint"), "");
+  const controls = [...descendants(form)];
+  const fieldset = controls.find((node) => node.tagName === "fieldset");
+  assert.equal(attribute(fieldset, "disabled"), "");
+  assert.ok(controls.some((node) => attribute(node, "name") === "_gotcha"));
+  const rss = await readFile(staticFile("/rss.xml"), "utf8");
+  assert.ok(rss.includes(`href="${origin.origin}/rss.xml"`));
+  assert.ok(
+    elements.some(
+      (node) => attribute(node, "href") === profile.socials.linkedin.href,
+    ),
+  );
 });

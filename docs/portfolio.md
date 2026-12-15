@@ -15,4 +15,4 @@ Astro loads Markdown by file path first. `getPortfolio()` checks public IDs and 
 
 Use source links for public case studies and cite release or publication records. Validate any benchmark or employment claim before adding it to the portfolio. Keep private notes, unpublished manuscripts, and unapproved personal details outside the public repository.
 
-The Phase 3 portfolio retains eight static pages. Writing now links to the native platform, and the Home writing anchor remains available. Contact points to the Home footer and publicly listed communication channels. Keep the deployment template disabled and the development artifact unindexable until the approved release.
+The Phase 3 portfolio retains eight static pages. Writing now links to the native platform, and the Home writing anchor remains available. Contact has a dedicated page. The Home footer remains a target for the legacy contact fragments. Keep the deployment template disabled and the development artifact unindexable until the approved release.

@@ -1,0 +1,364 @@
+---
+import Button from "../common/Button.astro";
+import { profile } from "../../data/profile";
+import { fieldLimits, inquiryTypes } from "../../lib/contact/message";
+import { formspreeEndpoint } from "../../lib/contact/transport";
+
+const endpoint = formspreeEndpoint(process.env.CONTACT_FORMSPREE_ID);
+const fields = [
+  { key: "name", label: "Full Name", autocomplete: "name", required: true },
+  { key: "email", label: "Email", autocomplete: "email", required: true },
+  {
+    key: "organization",
+    label: "Organization",
+    autocomplete: "organization",
+    required: false,
+  },
+] as const;
+---
+
+<noscript>
+  <p>
+    The form requires JavaScript. You can{" "}
+    <a href={`mailto:${profile.email}`}>email me directly</a>.
+  </p>
+</noscript>
+
+<form
+  data-contact-form
+  data-endpoint={endpoint}
+  data-recipient={profile.email}
+  method="post"
+  novalidate
+  aria-describedby="contact-privacy"
+>
+  <fieldset disabled>
+    <legend class="visually-hidden">Your inquiry</legend>
+    <div class="fields">
+      {fields.map(({ key, label, autocomplete, required }) => (
+        <div class:list={["field", key === "organization" && "wide"]}>
+          <label for={`contact-${key}`}>
+            {label}
+            {!required && <span class="optional"> (optional)</span>}
+          </label>
+          <input
+            id={`contact-${key}`}
+            name={key}
+            type={key === "email" ? "email" : "text"}
+            {autocomplete}
+            {required}
+            maxlength={fieldLimits[key]}
+            aria-describedby={`contact-${key}-error`}
+          />
+          <p id={`contact-${key}-error`} class="field-error" hidden></p>
+        </div>
+      ))}
+
+      <div class="field wide">
+        <label for="contact-inquiry-type">Inquiry Type</label>
+        <select
+          id="contact-inquiry-type"
+          name="inquiry"
+          required
+          aria-describedby="contact-inquiry-error"
+        >
+          <option value="">Select an inquiry type</option>
+          {Object.entries(inquiryTypes).map(([id, label]) => (
+            <option value={id}>{label}</option>
+          ))}
+        </select>
+        <p id="contact-inquiry-error" class="field-error" hidden></p>
+      </div>
+
+      <div class="field wide" data-project-timeline hidden>
+        <label for="contact-timeline">
+          Project Timeline<span class="optional"> (optional)</span>
+        </label>
+        <input
+          id="contact-timeline"
+          name="timeline"
+          maxlength={fieldLimits.timeline}
+          disabled
+          aria-describedby="contact-timeline-hint contact-timeline-error"
+        />
+        <p id="contact-timeline-hint" class="optional">
+          A target date or approximate timeframe is enough.
+        </p>
+        <p id="contact-timeline-error" class="field-error" hidden></p>
+      </div>
+
+      <div class="field wide">
+        <label for="contact-subject">Subject</label>
+        <input
+          id="contact-subject"
+          name="subject"
+          required
+          maxlength={fieldLimits.subject}
+          aria-describedby="contact-subject-error"
+        />
+        <p id="contact-subject-error" class="field-error" hidden></p>
+      </div>
+
+      <div class="field wide">
+        <label for="contact-message">Message</label>
+        <textarea
+          id="contact-message"
+          name="message"
+          rows="6"
+          required
+          maxlength={fieldLimits.message}
+          aria-describedby="contact-message-error"
+        ></textarea>
+        <p id="contact-message-error" class="field-error" hidden></p>
+      </div>
+    </div>
+
+    <div hidden>
+      <input name="_gotcha" tabindex="-1" autocomplete="off" />
+    </div>
+
+    <p class="privacy" id="contact-privacy">
+      {endpoint ? (
+        <>
+          Formspree processes these details so I can respond to your inquiry.
+          Review the{" "}
+          <a href="https://formspree.io/legal/privacy-policy/">
+            Formspree privacy policy
+          </a>
+          .
+        </>
+      ) : (
+        <>
+          This form opens a draft in your email app. You send the message from
+          there.
+        </>
+      )}
+      Please leave out passwords and other sensitive information.
+    </p>
+
+    <Button type="submit">
+      {endpoint ? "Send message" : "Open email draft"}
+    </Button>
+  </fieldset>
+
+  <p data-contact-status class="status" role="status" aria-atomic="true"></p>
+</form>
+
+<script>
+  import {
+    emailDraft,
+    isInquiryType,
+    validateMessage,
+  } from "../../lib/contact/message";
+  import { sendContactMessage } from "../../lib/contact/transport";
+
+  const form = document.querySelector<HTMLFormElement>("[data-contact-form]");
+  const fieldset = form?.querySelector("fieldset");
+  const status = form?.querySelector<HTMLElement>("[data-contact-status]");
+  const inquiry = form?.querySelector<HTMLSelectElement>("[name=inquiry]");
+  const timeline = form?.querySelector<HTMLElement>("[data-project-timeline]");
+  const timelineInput = timeline?.querySelector("input");
+  const button = form?.querySelector<HTMLButtonElement>("[type=submit]");
+
+  if (
+    form &&
+    fieldset &&
+    status &&
+    inquiry &&
+    timeline &&
+    timelineInput &&
+    button
+  ) {
+    const fields = Array.from(
+      form.querySelectorAll<
+        HTMLInputElement | HTMLTextAreaElement | HTMLSelectElement
+      >(".field input, .field select, .field textarea"),
+    );
+    type Field = keyof import("../../lib/contact/message").ContactMessage;
+    const setError = (control: (typeof fields)[number], message = "") => {
+      const error = document.getElementById(`contact-${control.name}-error`);
+      if (!error) return;
+      error.textContent = message;
+      error.hidden = !message;
+      if (message) control.setAttribute("aria-invalid", "true");
+      else control.removeAttribute("aria-invalid");
+    };
+    const announce = (message: string, tone = "") => {
+      status.textContent = message;
+      status.dataset.tone = tone;
+    };
+    const showTimeline = () => {
+      timeline.hidden = inquiry.value !== "consulting";
+      timelineInput.disabled = timeline.hidden;
+      if (timeline.hidden) setError(timelineInput);
+    };
+    const preselected = new URLSearchParams(location.search).get("type") ?? "";
+    if (isInquiryType(preselected)) inquiry.value = preselected;
+    showTimeline();
+    inquiry.addEventListener("change", showTimeline);
+
+    let sending = false;
+    form.addEventListener("input", (event) => {
+      const control = fields.find((field) => field === event.target);
+      if (control) setError(control);
+    });
+
+    form.addEventListener("submit", async (event) => {
+      event.preventDefault();
+      if (sending) return;
+      announce("");
+      const values = new FormData(form);
+      if (values.get("_gotcha")) {
+        announce(
+          "The form could not continue. Please use direct email.",
+          "error",
+        );
+        return;
+      }
+      const result = validateMessage(Object.fromEntries(values));
+      let firstInvalid: (typeof fields)[number] | undefined;
+      for (const control of fields) {
+        const error = result.errors?.[control.name as Field];
+        setError(control, error);
+        if (error) firstInvalid ??= control;
+      }
+      if (!result.message) {
+        announce("Check the highlighted fields.", "error");
+        firstInvalid?.focus();
+        return;
+      }
+
+      const endpoint = form.dataset.endpoint;
+      if (!endpoint) {
+        announce(
+          "Finish sending in your email app. If it did not open, use the direct email address.",
+        );
+        location.href = emailDraft(
+          form.dataset.recipient ?? "",
+          result.message,
+        );
+        return;
+      }
+
+      sending = true;
+      button.setAttribute("aria-disabled", "true");
+      fieldset.inert = true;
+      announce("Sending your message…");
+      const outcome = await sendContactMessage(endpoint, result.message);
+      sending = false;
+      fieldset.inert = false;
+      button.removeAttribute("aria-disabled");
+      if (outcome === "accepted") {
+        form.reset();
+        showTimeline();
+        announce("Your message was accepted for delivery.", "success");
+      } else if (outcome === "busy") {
+        announce(
+          "The contact service is busy. Try again later or use direct email.",
+          "error",
+        );
+      } else if (outcome === "rejected") {
+        announce(
+          "The contact service rejected the message. Check your details or use direct email.",
+          "error",
+        );
+      } else {
+        announce(
+          "Delivery could not be confirmed. Use direct email if you need to follow up.",
+          "error",
+        );
+      }
+      if (document.activeElement === document.body) button.focus();
+    });
+
+    fieldset.disabled = false;
+  }
+</script>
+
+<style>
+  fieldset {
+    border: 0;
+    margin: 0;
+    min-inline-size: 0;
+    padding: 0;
+  }
+
+  .fields {
+    display: grid;
+    gap: var(--space-4);
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .field {
+    min-inline-size: 0;
+  }
+
+  .wide {
+    grid-column: 1 / -1;
+  }
+
+  label {
+    display: block;
+    font-weight: 620;
+    margin-block-end: var(--space-1);
+  }
+
+  :is(input, select, textarea) {
+    inline-size: 100%;
+    min-block-size: var(--target);
+    padding: var(--space-2) var(--space-3);
+    border: var(--border-style) var(--control-border);
+    border-radius: var(--radius);
+    background: var(--background);
+    color: var(--text);
+    font: inherit;
+  }
+
+  textarea {
+    resize: vertical;
+  }
+
+  [aria-invalid="true"] {
+    border-color: var(--error);
+    box-shadow: inset 0 0 0 1px var(--error);
+  }
+
+  .optional,
+  .privacy {
+    color: var(--muted);
+    font-size: var(--size-small);
+    font-weight: 400;
+  }
+
+  .field-error,
+  [data-tone="error"] {
+    color: var(--error);
+  }
+
+  [data-tone="success"] {
+    color: var(--success);
+  }
+
+  .field-error,
+  .status {
+    font-weight: 600;
+  }
+
+  .field-error {
+    margin-block-start: var(--space-1);
+  }
+
+  .privacy {
+    margin-block: var(--space-4);
+  }
+
+  .status:not(:empty) {
+    margin-block-start: var(--space-3);
+  }
+
+  @media (max-width: 34rem) {
+    .fields {
+      grid-template-columns: minmax(0, 1fr);
+    }
+  }
+</style>

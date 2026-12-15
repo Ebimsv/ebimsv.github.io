@@ -1,6 +1,6 @@
 # Ebrahim Mousavi · Website
 
-An Astro website with static HTML, native browser controls, and file-based content. The development branch includes Home, About, Projects, Research, Teaching, CV, individual project case studies, and the technical writing platform. The GitHub Pages site continues to use the approved baseline on `main`.
+An Astro website with static HTML, native browser controls, and file-based content. The development branch includes Home, About, Projects, Research, Teaching, CV, Contact, individual project case studies, and the technical writing platform. The GitHub Pages site continues to use the approved baseline on `main`.
 
 ## Local development
 
@@ -45,3 +45,7 @@ See the [foundation guide](docs/foundation.md) for design tokens, publishing con
 ## Publishing
 
 Start with the [local authoring guide](docs/authoring-guide.md). It shows private drafting, Astro preview, validation, local publication and archiving. See the [publishing architecture](docs/writing.md) and [metadata reference](docs/article-schema.md) for route, search, series and schema details.
+
+## Contact and custom domain
+
+The Contact page uses the shared profile. By default it opens an email draft and retains direct email as a fallback. See [contact and domain operations](docs/contact-and-domain.md) for provider configuration, DNS planning, and the release checklist.

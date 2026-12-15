@@ -19,10 +19,12 @@ test(
   () => {
     const setup = temporaryCheckout();
     const { repo, root, workspace, publicRoot } = setup;
+    const customOrigin = "https://ebimsv.com";
     const env = {
       ...process.env,
       ASTRO_TELEMETRY_DISABLED: "1",
       WRITING_WORKSPACE: workspace,
+      SITE_URL: customOrigin,
     };
     delete env.NODE_TEST_CONTEXT;
     const cli = (args, override = env) =>
@@ -159,6 +161,33 @@ test(
       const fa = read("writing/fixture-persian/index.html");
       assert.match(fa, /<html lang="fa" dir="rtl">/);
       assert.match(html, /<html lang="en" dir="ltr">/);
+      const contact = read("contact/index.html");
+      assert.ok(
+        contact.includes(`rel="canonical" href="${customOrigin}/contact/"`),
+      );
+      assert.ok(
+        contact.includes(
+          `property="og:url" content="${customOrigin}/contact/"`,
+        ),
+      );
+      assert.ok(
+        contact.includes(
+          `name="twitter:image" content="${customOrigin}/images/profile.png"`,
+        ),
+      );
+      assert.ok(contact.includes('href="https://github.com/Ebimsv"'));
+      assert.ok(contact.includes('href="https://www.linkedin.com/in/ebimsv/"'));
+      assert.ok(
+        html.includes(
+          `rel="canonical" href="${customOrigin}/writing/fixture-evaluation-one/"`,
+        ),
+      );
+      assert.match(
+        read("cv/index.html"),
+        /href="\/files\/Ebrahim_Mousavi_Academic_CV\.pdf"/,
+      );
+      assert.match(read("writing/index.html"), /href="https:\/\/medium\.com\//);
+
       assert.match(
         read("writing/fixture-independent/index.html"),
         /rel="canonical" href="https:\/\/example.org\/fixture-reference\//,
@@ -204,10 +233,12 @@ test(
       const parser = new SaxesParser();
       parser.write(rss).close();
       assert.equal([...rss.matchAll(/<item>/g)].length, 10);
-      assert.match(
-        rss,
-        /https:\/\/ebimsv.github.io\/writing\/fixture-persian\//,
+      assert.ok(
+        rss.includes(`<link>${customOrigin}/writing/fixture-persian/</link>`),
       );
+      assert.ok(rss.includes(`href="${customOrigin}/rss.xml"`));
+      assert.match(rss, /<guid isPermaLink="false">urn:ebimsv:writing:/);
+      assert.doesNotMatch(rss, /ebimsv\.github\.io/);
       assert.doesNotMatch(
         rss,
         /medium\.com|fixture-archived\/|acceptance-draft\/|PRIVATE_ONLY/,

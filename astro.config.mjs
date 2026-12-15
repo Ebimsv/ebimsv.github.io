@@ -1,4 +1,5 @@
 import { defineConfig } from "astro/config";
+import { getSiteOrigin } from "./src/data/site-origin.ts";
 import { unified } from "@astrojs/markdown-remark";
 import remarkMath from "remark-math";
 import rehypeKatex from "rehype-katex";
@@ -8,7 +9,7 @@ import {
 } from "./src/lib/writing/markdown.ts";
 
 export default defineConfig({
-  site: "https://ebimsv.github.io",
+  site: getSiteOrigin(),
   output: "static",
   cacheDir: "./.astro/cache",
   vite: { cacheDir: ".astro/vite" },

@@ -3,6 +3,7 @@ import remarkParse from "remark-parse";
 import remarkGfm from "remark-gfm";
 import remarkMath from "remark-math";
 import GithubSlugger from "github-slugger";
+import { productionOrigin } from "../../data/site-origin.ts";
 
 const parser = unified().use(remarkParse).use(remarkGfm).use(remarkMath);
 type Node = {
@@ -55,7 +56,7 @@ export function safeLink(value: string) {
   );
   if (!value || disallowed || value.startsWith("//")) return false;
   try {
-    const url = new URL(value, "https://ebimsv.github.io/");
+    const url = new URL(value, productionOrigin);
     return (
       ["https:", "http:", "mailto:"].includes(url.protocol) &&
       !url.username &&

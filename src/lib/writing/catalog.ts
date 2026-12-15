@@ -1,4 +1,5 @@
 import { basename, dirname } from "node:path";
+import { getSiteOrigin, productionOrigin } from "../../data/site-origin.ts";
 import {
   assertUnique,
   requireReference,
@@ -109,6 +110,7 @@ export function validateWriting(
     "/research/",
     "/teaching/",
     "/cv/",
+    "/contact/",
     "/writing/",
     "/writing/archive/",
     "/writing/series/",
@@ -148,7 +150,7 @@ export function validateWriting(
       )
       .map(({ data }) => seriesPath(data.slug)),
   ]);
-  const origin = "https://ebimsv.github.io";
+  const origin = getSiteOrigin();
 
   if (options.publicContent && !options.mediaStaging)
     for (const { file, data } of series) {
@@ -230,7 +232,7 @@ export function validateWriting(
           continue;
         const from = articlePath(data.slug);
         const url = new URL(target, origin + from);
-        if (url.origin !== origin) continue;
+        if (url.origin !== origin && url.origin !== productionOrigin) continue;
         if (
           !routes.has(url.pathname) &&
           !(data.status === "draft" && url.pathname === from)

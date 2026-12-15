@@ -20,7 +20,7 @@ export const GET: APIRoute = async ({ site }) => {
   const items = published.map(({ data, href }) => {
     const category = taxonomy.categories.find(({ id }) => id === data.category);
     return `<item><title>${xml(data.title)}</title><link>${link(data.canonicalUrl ?? href)}</link>
-<guid isPermaLink="false">${link(`/writing/#entry-${data.id}`)}</guid>
+<guid isPermaLink="false">urn:ebimsv:writing:${xml(data.id)}</guid>
 <dc:creator>${xml(profile.name)}</dc:creator><dc:language>${data.language}</dc:language>
 <pubDate>${new Date(data.publishedAt + "T00:00:00Z").toUTCString()}</pubDate>
 <description>${xml(data.description)}</description>${category ? `<category>${xml(category.label)}</category>` : ""}</item>`;
