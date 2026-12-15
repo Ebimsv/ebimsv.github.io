@@ -52,3 +52,7 @@ Start with the [local authoring guide](docs/authoring-guide.md). It shows privat
 ## Contact and custom domain
 
 The Contact page uses the shared profile. By default it opens an email draft and retains direct email as a fallback. See [contact and domain operations](docs/contact-and-domain.md) for provider configuration, DNS planning, and the release checklist.
+
+## VPS release preparation
+
+See the [VPS deployment guide](docs/vps-deployment.md), [custom domain setup](docs/vps-domain-setup.md), and [private repository migration order](docs/private-repository-migration.md). Phase 7A templates remain disabled pending the approved cutover.

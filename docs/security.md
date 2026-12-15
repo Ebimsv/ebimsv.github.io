@@ -8,14 +8,14 @@ The content toolkit requires the private workspace outside Git checkouts and res
 
 ## Contact and data inventory
 
-| Activity                  | Current handling                                                                                                                                                        |
-| ------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Contact form              | The release uses an explicitly opened mail draft. The site does not store a draft or transmit it over HTTP. Email providers process messages when a visitor sends them. |
-| Theme                     | The browser stores the chosen theme under `ebimsv.theme`. System colors work without storing visitor identity.                                                          |
-| Fonts, scripts and search | Fonts and scripts are served locally. Pagefind loads search modules and shards from the same origin only when used.                                                     |
-| Hosting and links         | GitHub Pages serves the files. External repositories, academic profiles and Medium have their own processing and privacy policies when visited.                         |
-| Cookies and analytics     | No first-party tracking cookie, analytics snippet, third-party form account or tracking ID is included in the release.                                                  |
-| Retention                 | Direct contact correspondence is subject to the sender's and receiver's mailbox policies. A deletion schedule for a future managed service must be approved separately. |
+| Activity                  | Current handling                                                                                                                                                                                              |
+| ------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Contact form              | The release uses an explicitly opened mail draft. The site does not store a draft or transmit it over HTTP. Email providers process messages when a visitor sends them.                                       |
+| Theme                     | The browser stores the chosen theme under `ebimsv.theme`. System colors work without storing visitor identity.                                                                                                |
+| Fonts, scripts and search | Fonts and scripts are served locally. Pagefind loads search modules and shards from the same origin only when used.                                                                                           |
+| Hosting and links         | The current site is served by GitHub Pages. The planned VPS serves the same static artifact. External repositories, academic profiles and Medium have their own processing and privacy policies when visited. |
+| Cookies and analytics     | No first-party tracking cookie, analytics snippet, third-party form account or tracking ID is included in the release.                                                                                        |
+| Retention                 | Direct contact correspondence is subject to the sender's and receiver's mailbox policies. A deletion schedule for a future managed service must be approved separately.                                       |
 
 The contact UI publishes a short, linked privacy notice for this behavior. An independent policy page can be reconsidered if the site adds a processor, tracking or more data collection. The notice is an explanation of current behavior. GitHub describes its own handling in its [privacy statement](https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement).
 
