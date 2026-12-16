@@ -56,3 +56,5 @@ The Contact page uses the shared profile. By default it opens an email draft and
 ## VPS release preparation
 
 See the [VPS deployment guide](docs/vps-deployment.md), [custom domain setup](docs/vps-domain-setup.md), and [private repository migration order](docs/private-repository-migration.md). Phase 7A templates remain disabled pending the approved cutover.
+
+For importing an authorized Medium export into the private writing workspace, see the [Medium migration guide](docs/medium-migration.md).

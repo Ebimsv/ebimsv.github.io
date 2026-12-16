@@ -1,3 +1,7 @@
+import { realpathSync } from "node:fs";
+import process from "node:process";
+import { resolve } from "node:path";
+import { previewWritingSlug } from "./src/data/preview-writing.ts";
 import { defineConfig } from "astro/config";
 import { getSiteOrigin } from "./src/data/site-origin.ts";
 import { unified } from "@astrojs/markdown-remark";
@@ -12,7 +16,21 @@ export default defineConfig({
   site: getSiteOrigin(),
   output: "static",
   cacheDir: "./.astro/cache",
-  vite: { cacheDir: ".astro/vite" },
+  vite: {
+    cacheDir: ".astro/vite",
+    // The private preview symlinks dependencies. Allow only its checkout and
+    // the static KaTeX assets Vite resolves through that symlink.
+    ...(previewWritingSlug && {
+      server: {
+        fs: {
+          allow: [
+            process.cwd(),
+            realpathSync(resolve("node_modules/katex/dist")),
+          ],
+        },
+      },
+    }),
+  },
   image: { layout: "constrained" },
   trailingSlash: "always",
   devToolbar: { enabled: false },

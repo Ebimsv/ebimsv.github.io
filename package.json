@@ -27,7 +27,13 @@
     "post:archive": "node scripts/author.ts post:archive",
     "series:new": "node scripts/author.ts series:new",
     "series:publish": "node scripts/author.ts series:publish",
-    "content:check": "node scripts/author.ts content:check"
+    "content:check": "node scripts/author.ts content:check",
+    "medium:scan": "node scripts/medium.ts scan",
+    "medium:import": "node scripts/medium.ts import",
+    "medium:status": "node scripts/medium.ts status",
+    "medium:review": "node scripts/medium.ts review",
+    "medium:validate": "node scripts/medium.ts validate",
+    "medium:report": "node scripts/medium.ts report"
   },
   "dependencies": {
     "@astrojs/markdown-remark": "7.4.0",

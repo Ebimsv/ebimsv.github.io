@@ -68,6 +68,7 @@ export const articleSchema = z
     sourcePlatform: text.optional(),
     sourceId: text.optional(),
     originalPublishedAt: calendarDate.optional(),
+    originalUpdatedAt: calendarDate.optional(),
   })
   .strict()
   .refine(

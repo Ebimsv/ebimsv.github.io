@@ -59,6 +59,11 @@ const structuredData = [
   <PortfolioSection
     id="latest"
     title="Published here"
+    description={
+      writing.published.length > 1
+        ? `${writing.published.length} articles on this site`
+        : undefined
+    }
     link={{ href: "/writing/archive/", label: "Browse the archive" }}
   >
     {latest.length > 0 ? (
