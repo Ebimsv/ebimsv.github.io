@@ -1,0 +1,101 @@
+---
+import Navigation from "./Navigation.astro";
+---
+
+<details class="mobile-navigation" data-mobile-navigation>
+  <summary>
+    Menu <span aria-hidden="true"></span>
+  </summary>
+  <div class="menu-panel">
+    <Navigation />
+  </div>
+</details>
+
+<script>
+  const menu = document.querySelector<HTMLDetailsElement>(
+    "[data-mobile-navigation]",
+  );
+  const summary = menu?.querySelector("summary");
+
+  if (menu && summary) {
+    const synchronize = () =>
+      summary.setAttribute("aria-expanded", String(menu.open));
+    synchronize();
+    menu.addEventListener("toggle", synchronize);
+
+    document.addEventListener("keydown", (event) => {
+      if (event.key !== "Escape" || !menu.open) return;
+      menu.open = false;
+      if (menu.contains(document.activeElement)) summary.focus();
+    });
+
+    menu.addEventListener("click", (event) => {
+      if (!(event.target instanceof Element)) return;
+      const link = event.target.closest("a");
+      if (!link) return;
+
+      menu.open = false;
+      if (link.pathname === location.pathname && link.hash) {
+        document
+          .getElementById(link.hash.slice(1))
+          ?.focus({ preventScroll: true });
+      }
+    });
+
+    window
+      .matchMedia("(min-width: 64rem)")
+      .addEventListener("change", (event) => {
+        if (event.matches) menu.open = false;
+      });
+  }
+</script>
+
+<style>
+  .mobile-navigation {
+    position: relative;
+  }
+
+  summary {
+    display: flex;
+    align-items: center;
+    gap: var(--space-2);
+    min-block-size: var(--target);
+    cursor: pointer;
+    list-style: none;
+  }
+
+  summary::-webkit-details-marker {
+    display: none;
+  }
+
+  summary span {
+    width: 0.4em;
+    height: 0.4em;
+    border: solid currentColor;
+    border-width: 0 1.5px 1.5px 0;
+    transform: rotate(45deg);
+    margin-block-start: -0.2em;
+  }
+
+  details[open] summary span {
+    transform: rotate(225deg);
+    margin-block-start: 0.2em;
+  }
+
+  .menu-panel {
+    position: absolute;
+    z-index: var(--layer-menu);
+    inset-block-start: calc(100% + var(--space-2));
+    inset-inline-end: 0;
+    inline-size: max-content;
+    max-inline-size: calc(100vw - 2 * var(--gutter));
+    padding: var(--space-2) var(--space-4);
+    background: var(--surface);
+    border: var(--border-style) var(--border);
+    border-radius: var(--radius);
+  }
+
+  .menu-panel :global(ul) {
+    flex-direction: column;
+  }
+</style>

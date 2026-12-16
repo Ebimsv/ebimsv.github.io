@@ -1,0 +1,120 @@
+---
+import { absolute } from "../../lib/seo/structured";
+import PageLayout from "../../layouts/PageLayout.astro";
+import PageHeading from "../../components/portfolio/PageHeading.astro";
+import PortfolioSection from "../../components/portfolio/PortfolioSection.astro";
+import FeaturedWriting from "../../components/portfolio/FeaturedWriting.astro";
+import WritingList from "../../components/writing/WritingList.astro";
+import SeriesList from "../../components/writing/SeriesList.astro";
+import WritingSearch from "../../components/writing/WritingSearch.astro";
+import TextLink from "../../components/common/TextLink.astro";
+import { featuredWriting } from "../../data/portfolio";
+import { profile } from "../../data/profile";
+import { getWriting, searchMinimum } from "../../lib/writing/writing";
+import { categoryPath, tagPath } from "../../lib/writing/catalog";
+
+const writing = await getWriting();
+const featured = writing.featured.slice(0, 3);
+const latest = writing.published
+  .filter(
+    ({ data }) =>
+      !featured.some(({ data: selected }) => data.id === selected.id),
+  )
+  .slice(0, 10);
+const structuredData = [
+  {
+    "@type": "Blog",
+    "@id": absolute(Astro.site, "/writing/#blog"),
+    url: absolute(Astro.site, "/writing/"),
+    name: "Writing",
+    description: featuredWriting.description,
+    author: { "@id": absolute(Astro.site, "/#person") },
+  },
+];
+---
+
+<PageLayout
+  {structuredData}
+  title={`Writing | ${profile.name}`}
+  description={featuredWriting.description}
+>
+  <PageHeading title="Writing" description={featuredWriting.description}>
+    <div class="inline-list">
+      <TextLink href={profile.socials.medium.href}>Medium</TextLink>
+      <TextLink href="/rss.xml">RSS feed</TextLink>
+      <TextLink href="/writing/archive/">Archive</TextLink>
+    </div>
+  </PageHeading>
+
+  {writing.published.length >= searchMinimum && (
+    <PortfolioSection id="search" title="Search">
+      <WritingSearch />
+    </PortfolioSection>
+  )}
+  {featured.length > 0 && (
+    <PortfolioSection id="featured" title="Featured articles">
+      <WritingList articles={featured} />
+    </PortfolioSection>
+  )}
+  <PortfolioSection
+    id="latest"
+    title="Published here"
+    description={
+      writing.published.length > 1
+        ? `${writing.published.length} articles on this site`
+        : undefined
+    }
+    link={{ href: "/writing/archive/", label: "Browse the archive" }}
+  >
+    {latest.length > 0 ? (
+      <WritingList articles={latest} />
+    ) : (
+      <p>
+        {writing.published.length
+          ? "Browse all published articles in the archive."
+          : "The first site-hosted articles will appear here. You can read the selected Medium articles below."}
+      </p>
+    )}
+  </PortfolioSection>
+  <PortfolioSection
+    id="series"
+    title="Series"
+    link={{ href: "/writing/series/", label: "All series" }}
+  >
+    {writing.collections.length ? (
+      <SeriesList
+        collections={writing.collections
+          .slice()
+          .sort((a, b) => Number(b.data.featured) - Number(a.data.featured))
+          .slice(0, 4)}
+      />
+    ) : (
+      <p>Series will appear when their first installment is published.</p>
+    )}
+  </PortfolioSection>
+  {!!writing.categories.length && (
+    <PortfolioSection id="topics" title="Topics">
+      <ul class="inline-list">
+        {writing.categories.map(({ id, label }) => (
+          <li>
+            <TextLink href={categoryPath(id)}>{label}</TextLink>
+          </li>
+        ))}
+      </ul>
+      <ul class="inline-list">
+        {writing.tags.map(({ id, label }) => (
+          <li>
+            <TextLink href={tagPath(id)}>{label}</TextLink>
+          </li>
+        ))}
+      </ul>
+    </PortfolioSection>
+  )}
+  <PortfolioSection
+    id="external"
+    title="On Medium"
+    description="Selected articles hosted on Medium."
+  >
+    <FeaturedWriting entries={featuredWriting.entries} />
+  </PortfolioSection>
+</PageLayout>

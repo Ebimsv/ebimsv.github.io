@@ -1,0 +1,125 @@
+<div class="writing-search" data-writing-search hidden>
+  <label for="writing-query">Search articles</label>
+  <input
+    id="writing-query"
+    type="search"
+    placeholder="Search titles, topics, and article text"
+    autocomplete="off"
+  />
+  <p role="status" data-search-status></p>
+  <ol data-search-results class="entry-list"></ol>
+</div>
+
+<script>
+  type Result = {
+    data: () => Promise<{
+      url: string;
+      meta: { title?: string };
+      excerpt: string;
+    }>;
+  };
+  type SearchApi = {
+    // eslint-disable-next-line no-unused-vars -- Pagefind accepts one search string.
+    search: (query: string) => Promise<{ results: Result[] }>;
+    init: () => Promise<void>;
+  };
+  const widget = document.querySelector<HTMLElement>("[data-writing-search]");
+  const input = widget?.querySelector("input");
+  const status = widget?.querySelector<HTMLElement>("[data-search-status]");
+  const results = widget?.querySelector<HTMLOListElement>(
+    "[data-search-results]",
+  );
+  if (widget && input && status && results) {
+    widget.hidden = false;
+    let index: Promise<SearchApi> | undefined;
+    let revision = 0;
+    let delay: number;
+    input.addEventListener("input", () => {
+      const query = input.value.trim();
+      const current = ++revision;
+      window.clearTimeout(delay);
+      results.replaceChildren();
+      status.textContent = "";
+      if (query.length < 2) return;
+      delay = window.setTimeout(async () => {
+        try {
+          const modulePath = "/pagefind/pagefind.js";
+          index ??= import(/* @vite-ignore */ modulePath).then(
+            async (api: SearchApi) => {
+              await api.init();
+              return api;
+            },
+          );
+          status.textContent = "Searching…";
+          const found = await (await index).search(query.normalize("NFC"));
+          const rows = await Promise.all(
+            found.results.slice(0, 12).map((item) => item.data()),
+          );
+          if (revision !== current) return;
+
+          for (const row of rows) {
+            const url = new URL(row.url, window.location.origin);
+            if (
+              url.origin !== window.location.origin ||
+              !url.pathname.startsWith("/writing/")
+            )
+              continue;
+            const item = document.createElement("li");
+            item.className = "entry";
+            const heading = document.createElement("h3");
+            const link = document.createElement("a");
+            link.href = url.pathname;
+            link.className = "heading-link";
+            link.textContent = row.meta.title ?? url.pathname;
+            heading.append(link);
+            const excerpt = document.createElement("p");
+            excerpt.dir = "auto";
+            for (const part of row.excerpt.split(/(<mark>[^]*?<\/mark>)/g)) {
+              if (part.startsWith("<mark>") && part.endsWith("</mark>")) {
+                const mark = document.createElement("mark");
+                mark.textContent = part.slice(6, -7);
+                excerpt.append(mark);
+              } else {
+                excerpt.append(part);
+              }
+            }
+            item.append(heading, excerpt);
+            results.append(item);
+          }
+          status.textContent = rows.length
+            ? `Showing ${rows.length} of ${found.results.length} results.`
+            : "No articles match that search.";
+        } catch {
+          if (revision !== current) return;
+          index = undefined;
+          status.textContent =
+            "Search is unavailable here. Browse the archive instead.";
+        }
+      }, 170);
+    });
+  }
+</script>
+
+<style>
+  label {
+    display: block;
+    font-weight: 650;
+    margin-block-end: var(--space-2);
+  }
+  input {
+    width: min(100%, 40rem);
+    min-block-size: var(--target);
+    border: var(--border-style) var(--control-border);
+    border-radius: var(--radius);
+    background: var(--surface);
+    color: var(--text);
+    font: inherit;
+    padding: var(--space-2) var(--space-3);
+  }
+  p {
+    color: var(--muted);
+  }
+  ol {
+    margin-block-start: var(--space-3);
+  }
+</style>

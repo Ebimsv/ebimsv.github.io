@@ -1,0 +1,27 @@
+---
+import type { InferGetStaticPropsType } from "astro";
+import ArchivePage from "../../../../components/writing/ArchivePage.astro";
+import { archivePageSize, getWriting } from "../../../../lib/writing/writing";
+export async function getStaticPaths() {
+  const { published } = await getWriting();
+  const pages = Math.ceil(published.length / archivePageSize);
+  return Array.from({ length: Math.max(0, pages - 1) }, (_, index) => {
+    const number = index + 2;
+    return {
+      params: { number: String(number) },
+      props: {
+        number,
+        articles: published.slice(
+          (number - 1) * archivePageSize,
+          number * archivePageSize,
+        ),
+        total: published.length,
+      },
+    };
+  });
+}
+type Props = InferGetStaticPropsType<typeof getStaticPaths>;
+const { articles, number, total } = Astro.props;
+---
+
+<ArchivePage {articles} {number} {total} />

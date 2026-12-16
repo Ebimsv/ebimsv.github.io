@@ -1,0 +1,28 @@
+---
+import PageLayout from "../../layouts/PageLayout.astro";
+import PageHeading from "../portfolio/PageHeading.astro";
+import PortfolioSection from "../portfolio/PortfolioSection.astro";
+import WritingList from "./WritingList.astro";
+import type { NativeArticle } from "../../lib/writing/writing";
+import { profile } from "../../data/profile";
+
+interface Props {
+  label: string;
+  kind: "Category" | "Tag";
+  articles: NativeArticle[];
+}
+const { label, kind, articles } = Astro.props;
+const title = `${kind}: ${label}`;
+const description = `Published writing about ${label}.`;
+---
+
+<PageLayout title={`${title} | ${profile.name}`} {description}>
+  <PageHeading
+    {title}
+    {description}
+    parent={{ label: "Writing", href: "/writing/" }}
+  />
+  <PortfolioSection id="articles" title="Published articles">
+    <WritingList {articles} />
+  </PortfolioSection>
+</PageLayout>

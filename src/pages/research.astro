@@ -1,0 +1,105 @@
+---
+import { absolute } from "../lib/seo/structured";
+import SocialLinks from "../components/common/SocialLinks.astro";
+import TextLink from "../components/common/TextLink.astro";
+import PageHeading from "../components/portfolio/PageHeading.astro";
+import PortfolioSection from "../components/portfolio/PortfolioSection.astro";
+import PublicationCitation from "../components/portfolio/PublicationCitation.astro";
+import { career, getPortfolio } from "../data/portfolio";
+import { requireReference } from "../data/portfolio-validation";
+import { profile } from "../data/profile";
+import PageLayout from "../layouts/PageLayout.astro";
+
+const { publications } = await getPortfolio();
+const thesis = requireReference(career.education, "msc", "graduate thesis");
+const groups = [
+  { id: "journal", title: "Journal articles", status: "published" },
+  { id: "preprints", title: "Preprints", status: "preprint" },
+  {
+    id: "in-preparation",
+    title: "Work in preparation",
+    status: "in-preparation",
+  },
+] as const;
+const title = "Research";
+const description =
+  "Publications and research interests in language-model adaptation, retrieval, and multimodal learning.";
+const structuredData = publications.flatMap(({ data }) => {
+  const url = data.doi
+    ? `https://doi.org/${data.doi}`
+    : data.arxiv
+      ? `https://arxiv.org/abs/${data.arxiv}`
+      : data.url;
+  if (!url || data.status === "in-preparation") return [];
+  return [
+    {
+      "@type": "ScholarlyArticle",
+      "@id": absolute(Astro.site, `/research/#${data.id}`),
+      url,
+      headline: data.title,
+      description: data.description,
+      author: data.authors.map((name) => ({ "@type": "Person", name })),
+      datePublished: String(data.onlineYear ?? data.year),
+      isPartOf: data.venue
+        ? { "@type": "Periodical", name: data.venue }
+        : undefined,
+    },
+  ];
+});
+---
+
+<PageLayout {structuredData} title={`${title} | ${profile.name}`} {description}>
+  <PageHeading {title} {description}>
+    <SocialLinks profiles={["scholar", "orcid"]} />
+  </PageHeading>
+
+  <PortfolioSection id="interests" title="Research interests">
+    <ul class="entry-list">
+      {profile.researchInterests.map(({ title, description }) => (
+        <li class="entry">
+          <h3>{title}</h3>
+          <p>{description}</p>
+        </li>
+      ))}
+    </ul>
+  </PortfolioSection>
+
+  {groups.map(({ id, title, status }) => {
+    const entries = publications.filter(({ data }) => data.status === status);
+    return (
+      entries.length > 0 && (
+        <PortfolioSection {id} {title}>
+          {entries.map(({ data }) => (
+            <PublicationCitation publication={data} />
+          ))}
+        </PortfolioSection>
+      )
+    );
+  })}
+
+  <PortfolioSection
+    id="thesis"
+    title="Master’s thesis"
+    link={{ href: "/about/#education", label: "Education" }}
+  >
+    <article class="entry">
+      <h3>{thesis.thesis}</h3>
+      <p class="entry-secondary">
+        {thesis.institution}
+        {thesis.end && ` · ${thesis.end.slice(0, 4)}`}
+      </p>
+      {thesis.description && <p>{thesis.description}</p>}
+      {thesis.advisor && (
+        <p class="entry-secondary">Advisor: {thesis.advisor}</p>
+      )}
+    </article>
+  </PortfolioSection>
+
+  <PortfolioSection id="collaboration" title="Research collaboration">
+    <p>
+      For research discussions and collaboration,{" "}
+      <TextLink href={`mailto:${profile.email}`}>email {profile.name}</TextLink>
+      .
+    </p>
+  </PortfolioSection>
+</PageLayout>

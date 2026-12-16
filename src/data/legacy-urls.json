@@ -1,0 +1,257 @@
+[
+  {
+    "current": "/",
+    "kind": "page",
+    "destination": "/",
+    "status": "phase-2",
+    "method": "Static Astro sample. Production still serves the baseline.",
+    "test": "Check status, noindex, and canonical."
+  },
+  {
+    "current": "/index.html",
+    "kind": "page",
+    "destination": "/",
+    "status": "phase-2",
+    "method": "The static index file serves both request paths.",
+    "test": "Check static index artifact and canonical."
+  },
+  {
+    "current": "/files/Ebrahim_Mousavi_Academic_CV.pdf",
+    "kind": "cv",
+    "destination": "/files/Ebrahim_Mousavi_Academic_CV.pdf",
+    "status": "phase-2",
+    "method": "Copied by Astro from public/ at the original public path.",
+    "test": "Check generated file SHA-256.",
+    "sha256": "04aa7aa70bbf4a9e7ef6e3be345fc3b71d193284f68404b19119926a3e8cfb5d"
+  },
+  {
+    "current": "/files/Ebrahim_Mousavi_Industry_CV.pdf",
+    "kind": "cv",
+    "destination": "/files/Ebrahim_Mousavi_Industry_CV.pdf",
+    "status": "phase-2",
+    "method": "Copied by Astro from public/ at the original public path.",
+    "test": "Check generated file SHA-256.",
+    "sha256": "ee3e3136d5f53abe3ad59c467cc2e0f130eaaa1ed6f91f84a7e1ddb36ae7218f"
+  },
+  {
+    "current": "/images/profile.png",
+    "kind": "asset",
+    "destination": "/images/profile.png",
+    "status": "phase-2",
+    "method": "Copied by Astro from public/ at the original public path.",
+    "test": "Check generated file SHA-256.",
+    "sha256": "35d5eafa09372f44c7c5c3f7fbcf4d951e5ba7d46ac6a751bc1a256b7edf5f22"
+  },
+  {
+    "current": "/images/profile.jpg",
+    "kind": "asset",
+    "destination": "/images/profile.jpg",
+    "status": "phase-2",
+    "method": "Copied by Astro from public/ at the original public path.",
+    "test": "Check generated file SHA-256.",
+    "sha256": "4b64512959558c8091d15665ac6b2a3790ab54510d8b1aa6261feebc3c5cbbe1"
+  },
+  {
+    "current": "/styles.css",
+    "kind": "asset",
+    "destination": "/styles.css",
+    "status": "phase-2",
+    "method": "Copied by Astro from public/ at the original public path.",
+    "test": "Check generated file SHA-256.",
+    "sha256": "dd980a4956694742bc73ef95faa312216ef1cdc77329fd574de7e6a9371a12d5"
+  },
+  {
+    "current": "/script.js",
+    "kind": "asset",
+    "destination": "/script.js",
+    "status": "phase-2",
+    "method": "Copied by Astro from public/ at the original public path.",
+    "test": "Check generated file SHA-256.",
+    "sha256": "bc0f0d219a9bba7d674e617d622b2e03b64d18df2f79415545aabc597bc8a9b1"
+  },
+  {
+    "current": "/readme.md",
+    "kind": "asset",
+    "destination": "/readme.md",
+    "status": "phase-2",
+    "method": "Copied by Astro from public/ at the original public path.",
+    "test": "Check generated file SHA-256.",
+    "sha256": "a153bbeeae8d6d79ca9c9f8a2eb9918f8bd0a76e025a51cbe216caacf1cb04ed"
+  },
+  {
+    "current": "/#about",
+    "kind": "fragment",
+    "destination": "/#about",
+    "status": "phase-3",
+    "method": "Visible matching ID on the Home page; section links lead to the relevant detail pages.",
+    "test": "Check the output DOM for a unique ID and open the original fragment on desktop and mobile without JavaScript."
+  },
+  {
+    "current": "/#contact",
+    "kind": "fragment",
+    "destination": "/#contact",
+    "status": "phase-3",
+    "method": "Visible matching ID on the Home page; section links lead to the relevant detail pages.",
+    "test": "Check the output DOM for a unique ID and open the original fragment on desktop and mobile without JavaScript."
+  },
+  {
+    "current": "/#contact-heading",
+    "kind": "fragment",
+    "destination": "/#contact-heading",
+    "status": "phase-3",
+    "method": "Visible matching ID on the Home page; section links lead to the relevant detail pages.",
+    "test": "Check the output DOM for a unique ID and open the original fragment on desktop and mobile without JavaScript."
+  },
+  {
+    "current": "/#expertise",
+    "kind": "fragment",
+    "destination": "/#expertise",
+    "status": "phase-3",
+    "method": "Visible matching ID on the Home page; section links lead to the relevant detail pages.",
+    "test": "Check the output DOM for a unique ID and open the original fragment on desktop and mobile without JavaScript."
+  },
+  {
+    "current": "/#expertise-heading",
+    "kind": "fragment",
+    "destination": "/#expertise-heading",
+    "status": "phase-3",
+    "method": "Visible matching ID on the Home page; section links lead to the relevant detail pages.",
+    "test": "Check the output DOM for a unique ID and open the original fragment on desktop and mobile without JavaScript."
+  },
+  {
+    "current": "/#hero-heading",
+    "kind": "fragment",
+    "destination": "/#hero-heading",
+    "status": "phase-3",
+    "method": "Visible matching ID on the Home page; section links lead to the relevant detail pages.",
+    "test": "Check the output DOM for a unique ID and open the original fragment on desktop and mobile without JavaScript."
+  },
+  {
+    "current": "/#home",
+    "kind": "fragment",
+    "destination": "/#home",
+    "status": "phase-3",
+    "method": "Visible matching ID on the Home page; section links lead to the relevant detail pages.",
+    "test": "Check the output DOM for a unique ID and open the original fragment on desktop and mobile without JavaScript."
+  },
+  {
+    "current": "/#main",
+    "kind": "fragment",
+    "destination": "/#main",
+    "status": "phase-3",
+    "method": "Visible matching ID on the Home page; section links lead to the relevant detail pages.",
+    "test": "Check the output DOM for a unique ID and open the original fragment on desktop and mobile without JavaScript."
+  },
+  {
+    "current": "/#site-nav",
+    "kind": "fragment",
+    "destination": "/#site-nav",
+    "status": "phase-3",
+    "method": "Visible matching ID on the Home page; section links lead to the relevant detail pages.",
+    "test": "Check the output DOM for a unique ID and open the original fragment on desktop and mobile without JavaScript."
+  },
+  {
+    "current": "/#about-heading",
+    "kind": "fragment",
+    "destination": "/#about-heading",
+    "status": "phase-3",
+    "method": "Visible matching ID on the Home page; section links lead to the relevant detail pages.",
+    "test": "Check the output DOM for a unique ID and open the original fragment on desktop and mobile without JavaScript."
+  },
+  {
+    "current": "/#projects",
+    "kind": "fragment",
+    "destination": "/#projects",
+    "status": "phase-3",
+    "method": "Visible matching ID on the Home page; section links lead to the relevant detail pages.",
+    "test": "Check the output DOM for a unique ID and open the original fragment on desktop and mobile without JavaScript."
+  },
+  {
+    "current": "/#projects-heading",
+    "kind": "fragment",
+    "destination": "/#projects-heading",
+    "status": "phase-3",
+    "method": "Visible matching ID on the Home page; section links lead to the relevant detail pages.",
+    "test": "Check the output DOM for a unique ID and open the original fragment on desktop and mobile without JavaScript."
+  },
+  {
+    "current": "/#experience",
+    "kind": "fragment",
+    "destination": "/#experience",
+    "status": "phase-3",
+    "method": "Visible matching ID on the Home page; section links lead to the relevant detail pages.",
+    "test": "Check the output DOM for a unique ID and open the original fragment on desktop and mobile without JavaScript."
+  },
+  {
+    "current": "/#research",
+    "kind": "fragment",
+    "destination": "/#research",
+    "status": "phase-3",
+    "method": "Visible matching ID on the Home page; section links lead to the relevant detail pages.",
+    "test": "Check the output DOM for a unique ID and open the original fragment on desktop and mobile without JavaScript."
+  },
+  {
+    "current": "/#research-heading",
+    "kind": "fragment",
+    "destination": "/#research-heading",
+    "status": "phase-3",
+    "method": "Visible matching ID on the Home page; section links lead to the relevant detail pages.",
+    "test": "Check the output DOM for a unique ID and open the original fragment on desktop and mobile without JavaScript."
+  },
+  {
+    "current": "/files/CV_Mousavi_Job.pdf",
+    "kind": "historical",
+    "destination": "/files/Ebrahim_Mousavi_Industry_CV.pdf",
+    "status": "historical",
+    "method": "Previously tracked. Review incoming links and approved replacement before adding an alias.",
+    "test": "Confirm HTTP status and intended destination at release."
+  },
+  {
+    "current": "/files/CV_Mousavi_PhD.pdf",
+    "kind": "historical",
+    "destination": "/files/Ebrahim_Mousavi_Academic_CV.pdf",
+    "status": "historical",
+    "method": "Previously tracked. Review incoming links and approved replacement before adding an alias.",
+    "test": "Confirm HTTP status and intended destination at release."
+  },
+  {
+    "current": "/files/Ebrahim_MousaviCV.pdf",
+    "kind": "historical",
+    "destination": "/cv/",
+    "status": "historical",
+    "method": "Previously tracked. Review incoming links and approved replacement before adding an alias.",
+    "test": "Confirm HTTP status and intended destination at release."
+  },
+  {
+    "current": "/files/Ebrahim_Mousavi_CV.pdf",
+    "kind": "historical",
+    "destination": "/cv/",
+    "status": "historical",
+    "method": "Previously tracked. Review incoming links and approved replacement before adding an alias.",
+    "test": "Confirm HTTP status and intended destination at release."
+  },
+  {
+    "current": "/files/Ebrahim_Mousavi_CV_job.pdf",
+    "kind": "historical",
+    "destination": "/files/Ebrahim_Mousavi_Industry_CV.pdf",
+    "status": "historical",
+    "method": "Previously tracked. Review incoming links and approved replacement before adding an alias.",
+    "test": "Confirm HTTP status and intended destination at release."
+  },
+  {
+    "current": "/profile.jpg",
+    "kind": "historical",
+    "destination": "/images/profile.jpg",
+    "status": "historical",
+    "method": "Previously tracked. Review incoming links and approved replacement before adding an alias.",
+    "test": "Confirm HTTP status and intended destination at release."
+  },
+  {
+    "current": "/index_reference.html",
+    "kind": "historical",
+    "destination": "/",
+    "status": "historical",
+    "method": "Previously tracked. Review incoming links and approved replacement before adding an alias.",
+    "test": "Confirm HTTP status and intended destination at release."
+  }
+]

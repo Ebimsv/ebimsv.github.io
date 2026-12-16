@@ -1,0 +1,378 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>EBIMSV Studio</title>
+    <link rel="stylesheet" href="/studio.css" />
+    <script type="module" src="/studio.js"></script>
+  </head>
+  <body>
+    <a class="skip" href="#main">Skip to content</a>
+    <div class="shell">
+      <aside class="rail">
+        <div class="identity">
+          <span class="monogram" aria-hidden="true">E</span
+          ><span><strong>EBIMSV</strong><small>Studio</small></span>
+        </div>
+        <nav aria-label="Workspace">
+          <button type="button" data-panel="overview" aria-current="page">
+            Overview
+          </button>
+          <button type="button" data-panel="editor">Editor</button>
+          <button type="button" data-panel="taxonomy">Taxonomy</button>
+          <button type="button" data-panel="medium">Medium import</button>
+          <button type="button" data-panel="portfolio">Portfolio</button>
+        </nav>
+        <span class="local"
+          ><span aria-hidden="true"></span> Local workspace</span
+        >
+      </aside>
+      <main id="main" tabindex="-1">
+        <div class="toolbar">
+          <span id="trail">Workspace / Overview</span>
+          <button type="button" id="site-preview">Preview website</button>
+        </div>
+        <div
+          class="feedback"
+          id="feedback"
+          role="status"
+          aria-live="polite"
+        ></div>
+        <pre id="error" class="error" role="alert" hidden></pre>
+        <noscript>Enable JavaScript to use the local Studio.</noscript>
+        <section id="overview" aria-labelledby="overview-title">
+          <header class="section-head">
+            <div>
+              <h1 id="overview-title">Content overview</h1>
+              <p>Manage articles and series for your personal website.</p>
+            </div>
+            <button class="primary" type="button" id="new-draft">
+              + New draft
+            </button>
+          </header>
+          <div class="metrics" id="metrics" aria-label="Content counts"></div>
+          <div class="surface">
+            <div class="card-head">
+              <h2>Content library</h2>
+              <label class="filter"
+                >Show
+                <select id="filter">
+                  <option value="all">All entries</option>
+                  <option value="private">Private drafts</option>
+                  <option value="public">Approved content</option>
+                  <option value="series">Series</option>
+                </select></label
+              >
+            </div>
+            <ul id="entries" class="entries"></ul>
+            <pre id="problems" class="error" hidden></pre>
+          </div>
+          <div class="actions bottom-actions">
+            <button type="button" id="refresh">Refresh library</button>
+            <button type="button" id="validate">Validate drafts</button>
+            <button type="button" id="validate-public">
+              Validate public content
+            </button>
+          </div>
+        </section>
+        <section id="editor" aria-labelledby="editor-title" hidden>
+          <header class="section-head">
+            <div>
+              <h1 id="editor-title">Draft editor</h1>
+              <p id="editor-caption">
+                Open a private draft or create an article or series.
+              </p>
+            </div>
+            <button type="button" data-new>+ New draft</button>
+          </header>
+          <form id="draft-form" hidden>
+            <div class="editor-grid">
+              <div class="surface edit-surface">
+                <label
+                  >Title
+                  <input name="title" required maxlength="250" dir="auto"
+                /></label>
+                <label
+                  >Description
+                  <textarea
+                    name="description"
+                    required
+                    rows="2"
+                    dir="auto"
+                  ></textarea>
+                </label>
+                <div id="article-fields">
+                  <div class="form-grid">
+                    <label
+                      >Article language
+                      <select name="language">
+                        <option value="en">English</option>
+                        <option value="fa">Persian · فارسی</option>
+                      </select></label
+                    >
+                    <label
+                      >Category
+                      <select name="category"></select
+                    ></label>
+                    <label
+                      >Series
+                      <select name="seriesId"></select
+                    ></label>
+                    <label
+                      >Series order
+                      <input name="seriesOrder" type="number" min="1" step="1"
+                    /></label>
+                  </div>
+                  <fieldset>
+                    <legend>Tags</legend>
+                    <div class="tags" id="tags"></div>
+                  </fieldset>
+                  <label
+                    >Markdown
+                    <textarea
+                      name="body"
+                      class="markdown"
+                      rows="15"
+                      spellcheck="false"
+                    ></textarea>
+                  </label>
+                </div>
+                <details>
+                  <summary>Advanced metadata</summary>
+                  <label
+                    >Additional fields as JSON
+                    <textarea
+                      name="advanced"
+                      class="mono"
+                      rows="8"
+                      spellcheck="false"
+                    ></textarea>
+                  </label>
+                </details>
+              </div>
+              <aside class="surface edit-surface">
+                <h2>Media</h2>
+                <label
+                  >Upload an image
+                  <input
+                    type="file"
+                    id="image-file"
+                    accept=".png,.jpg,.jpeg,.webp,.avif,.svg"
+                /></label>
+                <button type="button" id="upload-image">Add image</button>
+                <ul id="images" class="file-list"></ul>
+                <label
+                  >Cover path
+                  <input name="coverPath" placeholder="./media/image.webp"
+                /></label>
+                <label
+                  >Cover alternative text <input name="coverAlt" dir="auto"
+                /></label>
+                <label
+                  >Cover caption <input name="coverCaption" dir="auto"
+                /></label>
+                <label
+                  >Cover credit <input name="coverCredit" dir="auto"
+                /></label>
+              </aside>
+            </div>
+            <div class="actions bottom-actions">
+              <button class="primary" type="submit">Save draft</button
+              ><button type="button" id="article-preview">
+                Save and preview</button
+              ><button type="button" id="editor-validate">
+                Save and validate
+              </button>
+            </div>
+          </form>
+        </section>
+        <section id="taxonomy" aria-labelledby="taxonomy-title" hidden>
+          <header class="section-head">
+            <div>
+              <h1 id="taxonomy-title">Taxonomy</h1>
+              <p>Manage category and tag labels in the shared site registry.</p>
+            </div>
+          </header>
+          <form class="surface edit-surface" id="taxonomy-form">
+            <p>
+              Use one <code>id | label</code> per line. Saving checks references
+              in public and private content.
+            </p>
+            <div class="form-grid">
+              <label
+                >Categories
+                <textarea
+                  required
+                  name="categories"
+                  class="mono"
+                  rows="10"
+                ></textarea>
+              </label>
+              <label
+                >Tags <textarea name="tags" class="mono" rows="10"></textarea>
+              </label>
+            </div>
+            <div class="actions">
+              <button class="primary" type="submit">Save taxonomy</button
+              ><button id="taxonomy-reset" type="button">
+                Reload taxonomy
+              </button>
+            </div>
+          </form>
+        </section>
+        <section id="medium" aria-labelledby="medium-title" hidden>
+          <header class="section-head">
+            <div>
+              <h1 id="medium-title">Medium import</h1>
+              <p>
+                Review an export and convert selected stories into private
+                drafts.
+              </p>
+            </div>
+          </header>
+          <div class="surface edit-surface">
+            <p>
+              Put a ZIP, export folder, HTML or Markdown file here and refresh
+              the library.
+            </p>
+            <p><code id="inbox-path"></code></p>
+            <label
+              >Export input
+              <select id="medium-file"></select
+            ></label>
+            <label
+              >Article IDs
+              <input
+                id="medium-ids"
+                placeholder="Comma-separated IDs from scan results"
+            /></label>
+            <label class="check"
+              ><input id="medium-all" type="checkbox" /> Select all articles in
+              this input</label
+            >
+            <div class="actions">
+              <button type="button" data-medium="scan">Scan input</button>
+              <button type="button" data-medium="dry-run">Dry run</button>
+              <button type="button" data-medium="import">
+                Import to drafts
+              </button>
+            </div>
+            <div class="actions">
+              <button type="button" data-medium="status">Inventory</button>
+              <button type="button" data-medium="review">Review ID</button>
+              <button type="button" data-medium="validate">Validate ID</button>
+              <button type="button" data-medium="ready">Mark ID ready</button>
+              <button type="button" data-medium="report">Save report</button>
+              <button type="button" id="refresh-inbox">Refresh inputs</button>
+            </div>
+          </div>
+          <div class="surface medium-results" id="medium-results" hidden>
+            <div class="card-head"><h2>Results</h2></div>
+            <ul class="entries" id="medium-entries"></ul>
+            <details>
+              <summary>Command output</summary>
+              <pre id="medium-output"></pre>
+            </details>
+          </div>
+        </section>
+        <section id="portfolio" aria-labelledby="portfolio-title" hidden>
+          <header class="section-head">
+            <div>
+              <h1 id="portfolio-title">Portfolio sources</h1>
+              <p>
+                Inspect the public files for your profile, experience, teaching,
+                projects and research.
+              </p>
+            </div>
+          </header>
+          <div class="surface edit-surface">
+            <label
+              >Source file
+              <select id="portfolio-file"></select
+            ></label>
+            <pre id="portfolio-source" tabindex="0"></pre>
+          </div>
+        </section>
+        <section
+          id="preview"
+          class="surface preview"
+          aria-labelledby="preview-title"
+          hidden
+        >
+          <div class="card-head">
+            <h2 id="preview-title">Astro preview</h2>
+            <div class="actions">
+              <a id="preview-link" target="_blank" rel="noopener noreferrer"
+                >Open in new tab</a
+              ><button type="button" id="stop-preview">Close preview</button>
+            </div>
+          </div>
+          <iframe
+            title="Local Astro preview"
+            id="preview-frame"
+            sandbox="allow-scripts allow-same-origin"
+            referrerpolicy="no-referrer"
+          ></iframe>
+        </section>
+      </main>
+    </div>
+    <dialog id="create-dialog" aria-labelledby="create-title">
+      <form id="create-form">
+        <h2 id="create-title">New private draft</h2>
+        <div class="form-grid">
+          <label
+            >Type
+            <select name="kind">
+              <option value="writing">Article</option>
+              <option value="series">Series</option>
+            </select></label
+          >
+          <label id="new-language"
+            >Language
+            <select name="language">
+              <option value="en">English</option>
+              <option value="fa">Persian · فارسی</option>
+            </select></label
+          >
+        </div>
+        <label
+          >Title
+          <input name="title" maxlength="250" required dir="auto" autofocus
+        /></label>
+        <label
+          >Slug
+          <input
+            name="slug"
+            pattern="[a-z0-9]+(-[a-z0-9]+)*"
+            placeholder="example-article"
+            maxlength="200"
+            required
+        /></label>
+        <label
+          >Description
+          <textarea
+            name="description"
+            required
+            maxlength="1500"
+            rows="2"
+            dir="auto"
+          ></textarea>
+        </label>
+        <label id="new-template"
+          >Template
+          <select name="template">
+            <option value="technical">Technical</option>
+            <option value="research">Research</option>
+            <option value="tutorial">Tutorial</option>
+          </select></label
+        >
+        <p id="dialog-error" class="error" role="alert" hidden></p>
+        <div class="actions">
+          <button type="button" id="cancel-create">Cancel</button
+          ><button type="submit" class="primary">Create draft</button>
+        </div>
+      </form>
+    </dialog>
+  </body>
+</html>

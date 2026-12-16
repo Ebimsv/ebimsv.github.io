@@ -1,1 +1,16 @@
-.vscode
+.vscode/
+node_modules/
+dist/
+dist-release/
+.astro/
+.env
+.env.*
+!.env.example
+private-drafts/
+playwright-report/
+test-results/
+.DS_Store
+
+# Local draft directories are also rejected by the authoring tool inside this checkout.
+.writing-private/
+.writing-preview/

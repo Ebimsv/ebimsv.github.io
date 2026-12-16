@@ -1,0 +1,44 @@
+---
+import Button from "../components/common/Button.astro";
+import TextLink from "../components/common/TextLink.astro";
+import PageHeading from "../components/portfolio/PageHeading.astro";
+import PageLayout from "../layouts/PageLayout.astro";
+import { profile } from "../data/profile";
+import { getWriting, searchMinimum } from "../lib/writing/writing";
+import WritingSearch from "../components/writing/WritingSearch.astro";
+
+const { published } = await getWriting();
+const description =
+  "This page could not be found. You may have followed an old link or mistyped the address.";
+---
+
+<PageLayout
+  title={`Page not found | ${profile.name}`}
+  {description}
+  indexable={false}
+  canonicalPath={null}
+>
+  <div class="recovery">
+    <PageHeading title="Page not found" {description} />
+    <nav aria-label="Find another page" class="inline-list">
+      <Button href="/">Return to homepage</Button>
+      <TextLink href="/writing/">Browse Writing</TextLink>
+      <TextLink href="/projects/">Browse Projects</TextLink>
+      <TextLink href="/contact/">Contact</TextLink>
+    </nav>
+    {published.length >= searchMinimum && (
+      <div class="recovery-search">
+        <WritingSearch />
+      </div>
+    )}
+  </div>
+</PageLayout>
+
+<style>
+  .recovery {
+    padding-block-end: var(--space-16);
+  }
+  .recovery-search {
+    margin-block-start: var(--space-8);
+  }
+</style>

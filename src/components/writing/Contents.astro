@@ -1,0 +1,30 @@
+---
+interface Props {
+  headings: { depth: number; slug: string; text: string }[];
+  label: string;
+}
+const { headings, label } = Astro.props;
+---
+
+<nav aria-label={label}>
+  <ul class="entry-list">
+    {headings.map(({ depth, slug, text }) => (
+      <li data-depth={depth}>
+        <a href={`#${slug}`}>{text}</a>
+      </li>
+    ))}
+  </ul>
+</nav>
+<style>
+  ul {
+    display: grid;
+    gap: var(--space-1);
+  }
+  li {
+    font-size: var(--size-small);
+    overflow-wrap: anywhere;
+  }
+  li[data-depth="3"] {
+    padding-inline-start: var(--space-4);
+  }
+</style>

@@ -1,0 +1,69 @@
+{
+  "experience": [
+    {
+      "id": "makan-system",
+      "organization": "Makan System",
+      "role": "Applied AI Research and Development",
+      "start": "2024-08",
+      "description": "Worked on domain-specific models, retrieval pipelines, and agent workflows in research collaborations. The work included supervised fine-tuning, preference alignment, and efficient inference.",
+      "technologies": ["LoRA / QLoRA", "DPO / GRPO", "vLLM", "TensorRT-LLM"]
+    },
+    {
+      "id": "resana",
+      "organization": "Resana",
+      "role": "AI Team Lead",
+      "start": "2024-02",
+      "end": "2024-08",
+      "description": "Led work on generative image models and agents that extract structured information from complex documents.",
+      "technologies": []
+    },
+    {
+      "id": "aihomedesign",
+      "organization": "AIHomeDesign",
+      "role": "Computer Vision Development",
+      "start": "2023-09",
+      "end": "2024-02",
+      "description": "Built and deployed diffusion pipelines for real-estate imagery, including virtual staging and scene transformation. Worked on high-resolution inference and production reliability.",
+      "technologies": ["Stable Diffusion"]
+    },
+    {
+      "id": "baharan",
+      "organization": "Baharan Company",
+      "role": "Deep Learning Research and Development",
+      "start": "2021-01",
+      "end": "2023-08",
+      "description": "Developed computer-vision systems for facial analysis, identity verification, and image processing.",
+      "technologies": []
+    },
+    {
+      "id": "network-engineering",
+      "organization": "Freelance and contract work",
+      "role": "Network Engineering",
+      "start": "2017-02",
+      "end": "2020-03",
+      "description": "Designed and maintained network infrastructure using Cisco and Microsoft enterprise systems.",
+      "technologies": []
+    }
+  ],
+  "education": [
+    {
+      "id": "msc",
+      "degree": "M.Sc. in Information Technology",
+      "institution": "Tarbiat Modares University",
+      "start": "2018-09",
+      "end": "2021-09",
+      "focus": "Artificial intelligence",
+      "thesis": "Designing a Fashion Recommendation System using Deep Learning",
+      "description": "The thesis combined visual and textual product features for fashion recommendation.",
+      "advisor": "Gholam Ali Montazer"
+    },
+    {
+      "id": "bsc",
+      "degree": "B.Sc. in Software Engineering",
+      "institution": "Islamic Azad University, Isfahan",
+      "start": "2009-02",
+      "end": "2015-02",
+      "thesis": "Implementation of a Pyramid Security System with Firewall"
+    }
+  ]
+}

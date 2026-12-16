@@ -1,0 +1,33 @@
+<script is:inline>
+  (() => {
+    const storageKey = "ebimsv.theme";
+    const root = document.documentElement;
+
+    try {
+      const stored = localStorage.getItem(storageKey);
+      if (stored === "light" || stored === "dark") root.dataset.theme = stored;
+    } catch {
+      // The CSS media query still supplies the system theme.
+    }
+
+    document.addEventListener("DOMContentLoaded", () => {
+      const control = document.querySelector("[data-theme-control]");
+      const select = document.querySelector("[data-theme-select]");
+      if (!control || !select) return;
+
+      select.value = root.dataset.theme ?? "system";
+      select.addEventListener("change", () => {
+        const theme = select.value;
+        if (theme === "system") delete root.dataset.theme;
+        else root.dataset.theme = theme;
+
+        try {
+          localStorage.setItem(storageKey, theme);
+        } catch {
+          // The choice still applies for this page when storage is disabled.
+        }
+      });
+      control.hidden = false;
+    });
+  })();
+</script>

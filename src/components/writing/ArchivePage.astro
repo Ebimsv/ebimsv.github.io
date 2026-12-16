@@ -1,0 +1,68 @@
+---
+import PageLayout from "../../layouts/PageLayout.astro";
+import PageHeading from "../portfolio/PageHeading.astro";
+import PortfolioSection from "../portfolio/PortfolioSection.astro";
+import TextLink from "../common/TextLink.astro";
+import WritingList from "./WritingList.astro";
+import { profile } from "../../data/profile";
+import { archivePageSize, type NativeArticle } from "../../lib/writing/writing";
+interface Props {
+  articles: NativeArticle[];
+  number: number;
+  total: number;
+}
+const { articles, number, total } = Astro.props;
+const title =
+  number === 1 ? "Article archive" : `Article archive · Page ${number}`;
+const description =
+  number === 1
+    ? "Browse published articles by year and date."
+    : `Published articles by date, archive page ${number}.`;
+const years = Map.groupBy(
+  articles,
+  ({ data }) => data.publishedAt?.slice(0, 4) ?? "",
+);
+const pagePath = (page: number) =>
+  page === 1 ? "/writing/archive/" : `/writing/archive/page/${page}/`;
+---
+
+<PageLayout
+  title={`${title} | ${profile.name}`}
+  {description}
+  indexable={articles.length > 0}
+>
+  <PageHeading
+    {title}
+    {description}
+    parent={{ label: "Writing", href: "/writing/" }}
+  />
+  {years.size ? (
+    [...years].map(([year, entries]) => (
+      <PortfolioSection id={`year-${year}`} title={year}>
+        <WritingList articles={entries} />
+      </PortfolioSection>
+    ))
+  ) : (
+    <PortfolioSection id="archive-empty" title="Published articles">
+      <p>Published articles will be listed here by year.</p>
+    </PortfolioSection>
+  )}
+  {total > archivePageSize && (
+    <nav class="inline-list pagination" aria-label="Archive pages">
+      {number > 1 && (
+        <TextLink href={pagePath(number - 1)}>Newer articles</TextLink>
+      )}
+      <span>
+        Page {number} of {Math.ceil(total / archivePageSize)}
+      </span>
+      {number * archivePageSize < total && (
+        <TextLink href={pagePath(number + 1)}>Older articles</TextLink>
+      )}
+    </nav>
+  )}
+</PageLayout>
+<style>
+  .pagination {
+    margin-block-end: var(--space-8);
+  }
+</style>

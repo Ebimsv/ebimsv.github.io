@@ -1,0 +1,120 @@
+---
+import { absolute } from "../lib/seo/structured";
+import SocialLinks from "../components/common/SocialLinks.astro";
+import TextLink from "../components/common/TextLink.astro";
+import ContactForm from "../components/contact/ContactForm.astro";
+import PageHeading from "../components/portfolio/PageHeading.astro";
+import PortfolioSection from "../components/portfolio/PortfolioSection.astro";
+import { profile } from "../data/profile";
+import PageLayout from "../layouts/PageLayout.astro";
+
+const description = profile.collaboration;
+const structuredData = [
+  {
+    "@type": "ContactPage",
+    url: absolute(Astro.site, "/contact/"),
+    name: "Contact",
+    description,
+    about: { "@id": absolute(Astro.site, "/#person") },
+  },
+];
+---
+
+<PageLayout {structuredData} title={`Contact | ${profile.name}`} {description}>
+  <PageHeading title="Contact" {description} />
+
+  <div class="contact-grid">
+    <section id="inquiry" class="form-panel" aria-labelledby="inquiry-heading">
+      <h2 id="inquiry-heading">Get in touch</h2>
+      <ContactForm />
+    </section>
+
+    <aside class="contact-aside" aria-labelledby="direct-heading">
+      <h2 id="direct-heading">Direct contact</h2>
+      <TextLink href={`mailto:${profile.email}`}>{profile.email}</TextLink>
+      <SocialLinks profiles={["linkedin", "github", "scholar", "orcid"]} />
+    </aside>
+  </div>
+
+  <PortfolioSection id="privacy" title="Privacy">
+    <p>
+      If you email me, your email provider and mine process the message so I can
+      respond. The site stores your color theme preference on this device. The
+      web host receives standard requests for the site. External links open
+      independent services with their own privacy policies. The site has no
+      analytics tracker or first-party tracking cookies.
+    </p>
+  </PortfolioSection>
+
+  <PortfolioSection id="collaboration" title="Consulting & collaboration">
+    <ul class="entry-list">
+      <li class="entry">
+        <h3>Applied AI &amp; machine learning</h3>
+        <p>
+          Technical discussions on adapting and evaluating language models,
+          building retrieval-augmented applications, designing agent workflows,
+          and deploying applied machine learning systems.
+        </p>
+        <TextLink href="/contact/?type=consulting#inquiry">
+          Request technical consulting
+        </TextLink>
+      </li>
+      <li class="entry">
+        <h3>Research collaboration</h3>
+        <p>
+          Language-model adaptation and evaluation, retrieval and grounded
+          systems, and multimodal learning. Share the research question and how
+          you would like to collaborate.
+        </p>
+        <TextLink href="/contact/?type=research#inquiry">
+          Discuss a research collaboration
+        </TextLink>
+      </li>
+      <li class="entry">
+        <h3>Teaching &amp; mentoring</h3>
+        <p>
+          Applied machine learning, experiment design, and hands-on guidance on
+          models and evaluation.
+        </p>
+        <TextLink href="/contact/?type=teaching#inquiry">
+          Ask about teaching or mentoring
+        </TextLink>
+      </li>
+    </ul>
+  </PortfolioSection>
+</PageLayout>
+
+<style>
+  .contact-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 2fr) minmax(0, 1fr);
+    gap: clamp(var(--space-6), 5vw, var(--space-16));
+    align-items: start;
+    margin-block-end: clamp(var(--space-8), 6vw, var(--space-16));
+  }
+
+  .form-panel {
+    background: var(--surface);
+    border: var(--border-style) var(--border);
+    border-radius: var(--radius);
+    padding: clamp(var(--space-4), 4vw, var(--space-8));
+    scroll-margin-block-start: var(--space-4);
+  }
+
+  .form-panel h2 {
+    margin-block-end: var(--space-4);
+  }
+
+  .contact-aside {
+    display: grid;
+    gap: var(--space-3);
+    justify-items: start;
+    overflow-wrap: anywhere;
+  }
+
+  @media (max-width: 47.99rem) {
+    .contact-grid {
+      grid-template-columns: minmax(0, 1fr);
+    }
+  }
+</style>

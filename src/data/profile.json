@@ -1,0 +1,74 @@
+{
+  "name": "Ebrahim Mousavi",
+  "role": "Generative AI Engineer & Researcher",
+  "summary": "I build language-model systems for specialized domains, from training and evaluation to retrieval and deployment. I also publish applied research and teach machine learning.",
+  "biography": "My work spans language models, retrieval and agent workflows, and computer vision. In applied R&D, I have worked on adapting models to domain-specific tasks and deploying them under practical constraints. My research and teaching connect that systems work to experiments, open code, and technical explanations.",
+  "location": "Tehran, Iran",
+  "email": "ebimsv0501@gmail.com",
+  "collaboration": "Get in touch about applied AI engineering, research collaborations, teaching, or professional opportunities.",
+  "focus": [
+    {
+      "title": "Language-model development",
+      "description": "Training and adapting language models for specialized tasks, with attention to data, evaluation, and preference alignment.",
+      "reference": { "kind": "project", "id": "llm-lab" }
+    },
+    {
+      "title": "Retrieval, agents & deployment",
+      "description": "Connecting models to domain knowledge and tools, then addressing the latency and memory constraints that come with deployment.",
+      "reference": { "kind": "experience", "id": "makan-system" }
+    },
+    {
+      "title": "Multimodal & applied research",
+      "description": "Working with visual signals and multimodal representations, including facial analysis, educational systems, and recommendation.",
+      "reference": { "kind": "publication", "id": "attendee" }
+    }
+  ],
+  "researchInterests": [
+    {
+      "title": "Language-model adaptation and evaluation",
+      "description": "How post-training, reasoning, and evaluation affect performance in domain-specific tasks."
+    },
+    {
+      "title": "Retrieval and grounded AI systems",
+      "description": "How retrieval and external context can support reasoning and domain-specific applications."
+    },
+    {
+      "title": "Multimodal learning",
+      "description": "Learning from visual and textual signals in applications such as recommendation and educational systems."
+    }
+  ],
+  "socials": {
+    "github": { "label": "GitHub", "href": "https://github.com/Ebimsv" },
+    "scholar": {
+      "label": "Google Scholar",
+      "href": "https://scholar.google.com/citations?user=1pfrUbQAAAAJ&hl=en"
+    },
+    "orcid": {
+      "label": "ORCID",
+      "href": "https://orcid.org/0000-0001-9320-3170"
+    },
+    "linkedin": {
+      "label": "LinkedIn",
+      "href": "https://www.linkedin.com/in/ebimsv/"
+    },
+    "medium": { "label": "Medium", "href": "https://medium.com/@ebimsv" }
+  },
+  "resumes": [
+    {
+      "id": "academic",
+      "label": "Academic CV",
+      "href": "/files/Ebrahim_Mousavi_Academic_CV.pdf",
+      "bytes": 58639,
+      "description": "Education, thesis work, publications, research collaborations, and university teaching.",
+      "audience": "PhD applications, research positions, and academic collaboration."
+    },
+    {
+      "id": "industry",
+      "label": "Industry CV",
+      "href": "/files/Ebrahim_Mousavi_Industry_CV.pdf",
+      "bytes": 200544,
+      "description": "Applied AI roles, language-model and agent systems, computer vision, and deployment experience.",
+      "audience": "AI, machine learning, and software engineering roles."
+    }
+  ]
+}

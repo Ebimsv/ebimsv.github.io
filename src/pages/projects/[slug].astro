@@ -1,0 +1,118 @@
+---
+import { absolute, breadcrumbs } from "../../lib/seo/structured";
+import { render } from "astro:content";
+import type { InferGetStaticPropsType } from "astro";
+import TextLink from "../../components/common/TextLink.astro";
+import PageHeading from "../../components/portfolio/PageHeading.astro";
+import { getPortfolio } from "../../data/portfolio";
+import { profile } from "../../data/profile";
+import PageLayout from "../../layouts/PageLayout.astro";
+
+export async function getStaticPaths() {
+  const { projects } = await getPortfolio();
+  return projects
+    .filter(({ data }) => data.caseStudy)
+    .map((entry) => ({
+      params: { slug: entry.data.slug },
+      props: { entry },
+    }));
+}
+
+type Props = InferGetStaticPropsType<typeof getStaticPaths>;
+const { entry } = Astro.props;
+const { Content } = await render(entry);
+const { title, description, category, contribution, technologies, links } =
+  entry.data;
+const parent = { label: "Projects", href: "/projects/" };
+const current = { label: title, href: Astro.url.pathname };
+const repository = links.find(({ href }) =>
+  /^https:\/\/github\.com\/[^/]+\/[^/]+\/?$/.test(href),
+);
+const structuredData = [
+  breadcrumbs(Astro.site, parent, current),
+  {
+    "@type": repository ? "SoftwareSourceCode" : "CreativeWork",
+    "@id": absolute(Astro.site, `${current.href}#project`),
+    name: title,
+    description,
+    url: absolute(Astro.site, current.href),
+    codeRepository: repository?.href,
+  },
+];
+---
+
+<PageLayout {structuredData} title={`${title} | ${profile.name}`} {description}>
+  <PageHeading {title} {description} {parent}>
+    <p class="metadata">{category}</p>
+  </PageHeading>
+  <div class="case-grid">
+    <article class="prose case-study" aria-label={`${title} case study`}>
+      <Content />
+    </article>
+    <aside class="case-facts" aria-labelledby="case-facts-heading">
+      <h2 id="case-facts-heading">Project details</h2>
+      <dl class="entry-details">
+        <dt>Contribution</dt>
+        <dd>{contribution}</dd>
+        {technologies.length > 0 && (
+          <>
+            <dt>Tools</dt>
+            <dd>{technologies.join(" · ")}</dd>
+          </>
+        )}
+      </dl>
+      <ul class="entry-list case-links">
+        {links.map(({ href, label }) => (
+          <li>
+            <TextLink {href}>{label}</TextLink>
+          </li>
+        ))}
+      </ul>
+    </aside>
+  </div>
+</PageLayout>
+
+<style>
+  .case-grid {
+    display: grid;
+    border-block-start: var(--border-style) var(--border);
+    align-items: start;
+  }
+
+  .case-study {
+    border: 0;
+    padding-block-end: var(--space-8);
+  }
+
+  .case-facts {
+    display: grid;
+    gap: var(--space-3);
+    border-block-start: var(--border-style) var(--border);
+    padding-block: var(--space-6) var(--space-12);
+  }
+
+  .case-facts h2 {
+    font-size: var(--size-body);
+  }
+  .case-facts .entry-details {
+    grid-template-columns: 1fr;
+  }
+  .case-facts dt:not(:first-child),
+  .case-links li + li {
+    margin-block-start: var(--space-2);
+  }
+
+  @media (min-width: 54rem) {
+    .case-grid {
+      grid-template-columns: minmax(0, 1fr) minmax(14rem, 25%);
+      gap: var(--space-16);
+    }
+    .case-study {
+      padding-block-end: var(--space-16);
+    }
+    .case-facts {
+      border: 0;
+      padding-block-start: var(--space-8);
+    }
+  }
+</style>

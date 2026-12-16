@@ -1,0 +1,22 @@
+---
+import type { featuredWriting } from "../../data/portfolio";
+
+interface Props {
+  entries: typeof featuredWriting.entries;
+}
+const { entries } = Astro.props;
+---
+
+<ul class="entry-list">
+  {entries.map(({ title, description, href, provider }) => (
+    <li class="entry">
+      <h3>
+        <a class="heading-link" href={href}>
+          {title}
+        </a>
+      </h3>
+      <p>{description}</p>
+      <p class="metadata entry-meta">{provider}</p>
+    </li>
+  ))}
+</ul>

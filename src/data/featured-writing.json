@@ -1,0 +1,26 @@
+{
+  "description": "I write practical explanations of language-model internals, local inference, and building with LLMs.",
+  "entries": [
+    {
+      "id": "kv-cache",
+      "title": "KV Cache & Autoregressive Decoding",
+      "description": "How reusing attention keys and values changes the cost of generating the next token.",
+      "provider": "Medium",
+      "href": "https://medium.com/@ebimsv/llms-and-agents-in-production-day-10-kv-cache-autoregressive-decoding-9ca0b431a4a3"
+    },
+    {
+      "id": "attention-capacity",
+      "title": "Attention Mechanisms & Capacity Trade-offs",
+      "description": "How attention design affects model capacity, inference speed, and memory use.",
+      "provider": "Medium",
+      "href": "https://medium.com/@ebimsv/llms-and-agents-in-production-day-8-attention-mechanisms-capacity-trade-offs-264859693267"
+    },
+    {
+      "id": "ollama",
+      "title": "Mastering Ollama",
+      "description": "Working with local models from the command line and through the Ollama API.",
+      "provider": "Medium",
+      "href": "https://medium.com/@ebimsv/llms-and-agents-in-production-day-8-mastering-ollama-models-commands-and-api-integration-aa49e7b38f72"
+    }
+  ]
+}

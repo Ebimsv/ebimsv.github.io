@@ -1,0 +1,87 @@
+# Phase 7A template. Only activate after the private repository and VPS are approved.
+name: Publish the static site to the VPS
+
+on:
+  workflow_dispatch:
+    inputs:
+      authorize:
+        description: Type deploy-ebimsv to confirm the public release
+        required: true
+        type: string
+
+permissions: {}
+
+concurrency:
+  group: ebimsv-vps
+  cancel-in-progress: false
+
+jobs:
+  build:
+    if: github.ref == 'refs/heads/main' && github.event.repository.private && inputs.authorize == 'deploy-ebimsv'
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    permissions:
+      contents: read
+    env:
+      ASTRO_TELEMETRY_DISABLED: '1'
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38 # v6.5.0
+        with:
+          node-version-file: .nvmrc
+          cache: npm
+      - run: npm ci
+      - run: npm run format:check
+      - run: npm run check
+      - run: npm run lint
+      - run: npm test
+      - run: npm run build
+      - run: npm run test:build
+      - name: Build and package only the public artifact
+        shell: bash
+        env:
+          SITE_URL: https://ebimsv.com/
+        run: |
+          npm run build:release
+          node deploy/vps/verify-csp.mjs dist-release
+          mkdir "$RUNNER_TEMP/site"
+          tar --sort=name --mtime=@0 --owner=0 --group=0 --numeric-owner -C dist-release -cf - . |
+            gzip -n > "$RUNNER_TEMP/site/site.tar.gz"
+          sha256sum dist-release/index.html | cut -d' ' -f1 > "$RUNNER_TEMP/site/home.sha256"
+          (cd "$RUNNER_TEMP/site" && sha256sum site.tar.gz home.sha256 > artifact.sha256)
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: ebimsv-static-site
+          path: ${{ runner.temp }}/site/
+          if-no-files-found: error
+          retention-days: 7
+          compression-level: 0
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/download-artifact@3e5f45b2cfb9172054b4087a40e8e0b5a5461e7c # v8.0.1
+        with:
+          name: ebimsv-static-site
+          path: ${{ runner.temp }}/site/
+      - name: Verify transfer
+        run: cd "$RUNNER_TEMP/site" && sha256sum --check artifact.sha256
+      - name: Publish over pinned SSH
+        env:
+          VPS_HOST: ${{ vars.VPS_HOST }}
+          VPS_PORT: ${{ vars.VPS_PORT }}
+          VPS_USER: ${{ vars.VPS_USER }}
+          VPS_DEPLOY_KEY: ${{ secrets.VPS_DEPLOY_KEY }}
+          VPS_KNOWN_HOSTS: ${{ secrets.VPS_KNOWN_HOSTS }}
+        run: |
+          bash deploy/vps/publish.sh "$RUNNER_TEMP/site/site.tar.gz" "$RUNNER_TEMP/site/home.sha256" \
+            "$GITHUB_SHA-$GITHUB_RUN_ID-$GITHUB_RUN_ATTEMPT"

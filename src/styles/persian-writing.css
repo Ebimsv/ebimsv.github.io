@@ -1,0 +1,15 @@
+@font-face {
+  font-family: "Vazirmatn Variable";
+  src: url("@fontsource-variable/vazirmatn/files/vazirmatn-arabic-wght-normal.woff2")
+    format("woff2");
+  font-weight: 100 900;
+  font-style: normal;
+  font-display: swap;
+  unicode-range:
+    U+0600-06FF, U+0750-077F, U+0870-089F, U+08A0-08FF, U+200C-200F,
+    U+FB50-FDFF, U+FE70-FEFF;
+}
+html[lang="fa"] {
+  --font-body:
+    "Vazirmatn Variable", "Source Sans 3 Variable", "Segoe UI", sans-serif;
+}

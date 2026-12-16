@@ -1,0 +1,74 @@
+{
+  "name": "ebimsv-website",
+  "version": "0.2.0",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=24.18.0 <25",
+    "npm": "11.x"
+  },
+  "packageManager": "npm@11.16.0",
+  "scripts": {
+    "dev": "astro dev",
+    "build": "node scripts/build.mjs",
+    "build:release": "node scripts/build.mjs --release",
+    "preview": "astro preview",
+    "check": "astro check",
+    "lint": "eslint .",
+    "format": "prettier --write .",
+    "format:check": "prettier --check .",
+    "test": "node --test --test-isolation=none tests/unit/*.test.mjs",
+    "test:build": "node --test --test-isolation=none tests/build/*.test.mjs",
+    "post:new": "node scripts/author.ts post:new",
+    "post:list": "node scripts/author.ts post:list",
+    "post:validate": "node scripts/author.ts post:validate",
+    "post:preview": "node scripts/author.ts post:preview",
+    "post:publish": "node scripts/author.ts post:publish",
+    "post:archive": "node scripts/author.ts post:archive",
+    "series:new": "node scripts/author.ts series:new",
+    "series:publish": "node scripts/author.ts series:publish",
+    "content:check": "node scripts/author.ts content:check",
+    "medium:scan": "node scripts/medium.ts scan",
+    "medium:import": "node scripts/medium.ts import",
+    "medium:status": "node scripts/medium.ts status",
+    "medium:review": "node scripts/medium.ts review",
+    "medium:validate": "node scripts/medium.ts validate",
+    "medium:report": "node scripts/medium.ts report",
+    "studio": "node scripts/studio/server.ts"
+  },
+  "dependencies": {
+    "@astrojs/markdown-remark": "7.4.0",
+    "@fontsource-variable/source-sans-3": "5.3.2",
+    "@fontsource-variable/vazirmatn": "5.3.1",
+    "@fontsource/ibm-plex-mono": "5.3.2",
+    "astro": "7.5.1",
+    "github-slugger": "2.0.0",
+    "katex": "0.19.1",
+    "pagefind": "1.6.0",
+    "rehype-katex": "7.0.1",
+    "remark-gfm": "4.0.1",
+    "remark-math": "6.0.0",
+    "remark-parse": "11.0.0",
+    "saxes": "6.0.0",
+    "unified": "11.0.5",
+    "yaml": "2.9.1"
+  },
+  "devDependencies": {
+    "@astrojs/check": "0.9.12",
+    "@eslint/js": "10.0.1",
+    "@types/node": "24.19.5",
+    "@typescript-eslint/parser": "8.76.0",
+    "eslint": "10.17.0",
+    "eslint-plugin-astro": "3.2.3",
+    "parse5": "8.1.1",
+    "prettier": "3.10.3",
+    "prettier-plugin-astro": "1.1.2",
+    "typescript": "5.9.3"
+  },
+  "overrides": {
+    "svgo": {
+      "css-what": "8.1.0"
+    },
+    "katex": "$katex"
+  }
+}

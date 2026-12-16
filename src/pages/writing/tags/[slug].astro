@@ -1,0 +1,19 @@
+---
+import type { InferGetStaticPropsType } from "astro";
+import TaxonomyPage from "../../../components/writing/TaxonomyPage.astro";
+import { getWriting } from "../../../lib/writing/writing";
+export async function getStaticPaths() {
+  const { tags, published } = await getWriting();
+  return tags.map(({ id, label }) => ({
+    params: { slug: id },
+    props: {
+      label,
+      articles: published.filter((entry) => entry.data.tags.includes(id)),
+    },
+  }));
+}
+type Props = InferGetStaticPropsType<typeof getStaticPaths>;
+const { label, articles } = Astro.props;
+---
+
+<TaxonomyPage {label} {articles} kind="Tag" />

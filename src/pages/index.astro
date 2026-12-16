@@ -1,0 +1,281 @@
+---
+import { absolute, person } from "../lib/seo/structured";
+import { site } from "../data/site";
+import { Picture } from "astro:assets";
+import portrait from "../assets/portrait.webp";
+import Button from "../components/common/Button.astro";
+import TextLink from "../components/common/TextLink.astro";
+import WritingList from "../components/writing/WritingList.astro";
+import SeriesList from "../components/writing/SeriesList.astro";
+import { getWriting } from "../lib/writing/writing";
+import FeaturedWriting from "../components/portfolio/FeaturedWriting.astro";
+import PortfolioSection from "../components/portfolio/PortfolioSection.astro";
+import ProjectSummary from "../components/portfolio/ProjectSummary.astro";
+import PublicationCitation from "../components/portfolio/PublicationCitation.astro";
+import {
+  career,
+  featuredWriting,
+  getPortfolio,
+  teaching,
+} from "../data/portfolio";
+import { profile } from "../data/profile";
+import PageLayout from "../layouts/PageLayout.astro";
+
+const { projects, publications, focus, instruction } = await getPortfolio();
+const writing = await getWriting();
+const selectedWriting = [
+  ...writing.featured,
+  ...writing.published.filter(({ data }) => !data.featured),
+].slice(0, 3);
+const selectedSeries = writing.collections
+  .filter(({ data }) => data.featured)
+  .slice(0, 2);
+const recentRole = career.experience[0];
+const author = person(Astro.site);
+const structuredData = [
+  author,
+  {
+    "@type": "WebSite",
+    "@id": absolute(Astro.site, "/#website"),
+    url: absolute(Astro.site, "/"),
+    name: site.name,
+    description: site.description,
+    inLanguage: site.language,
+    publisher: { "@id": author["@id"] },
+  },
+];
+---
+
+<PageLayout {structuredData}>
+  <section class="intro" id="home" aria-labelledby="hero-heading">
+    <div class="intro-copy">
+      <p class="role metadata">{profile.role}</p>
+      <h1 id="hero-heading">{profile.name}</h1>
+      <p class="summary">{profile.summary}</p>
+      <div class="intro-actions">
+        <Button href="/projects/">Explore projects</Button>
+        <Button href="/writing/" variant="secondary">
+          Read my writing
+        </Button>
+      </div>
+      <div class="intro-links inline-list">
+        <TextLink href="/cv/">Academic &amp; industry CVs</TextLink>
+        <TextLink href="/contact/">Contact</TextLink>
+      </div>
+    </div>
+
+    <figure class="portrait">
+      <Picture
+        src={portrait}
+        alt={`Portrait of ${profile.name}`}
+        formats={["avif"]}
+        fallbackFormat="webp"
+        widths={[360, 540, 720, 900]}
+        sizes="(min-width: 48rem) 18rem, (min-width: 21rem) 16rem, calc(100vw - 2rem)"
+        width={900}
+        height={1200}
+        quality={78}
+        loading="eager"
+        fetchpriority="high"
+      />
+    </figure>
+  </section>
+
+  <PortfolioSection
+    id="about"
+    title="Professional focus"
+    link={{ href: "/about/", label: "About me" }}
+  >
+    <div id="expertise" tabindex="-1">
+      <h3 id="expertise-heading" class="focus-heading">
+        Engineering and research
+      </h3>
+      <ul class="entry-list focus-list">
+        {focus.map(({ title, description, link }) => (
+          <li class="focus-item">
+            <h4>{title}</h4>
+            <p>{description}</p>
+            <TextLink href={link.href}>{link.label}</TextLink>
+          </li>
+        ))}
+      </ul>
+    </div>
+  </PortfolioSection>
+
+  <PortfolioSection
+    id="projects"
+    title="Selected projects"
+    link={{ href: "/projects/", label: "All projects" }}
+  >
+    <div class="entry-list">
+      {projects
+        .filter(({ data }) => data.featured)
+        .map(({ data }) => (
+          <ProjectSummary project={data} concise />
+        ))}
+    </div>
+  </PortfolioSection>
+
+  <PortfolioSection
+    id="research"
+    title="Selected research"
+    link={{ href: "/research/", label: "Research and publications" }}
+  >
+    <div class="entry-list">
+      {publications
+        .filter(({ data }) => data.featured)
+        .map(({ data }) => (
+          <PublicationCitation publication={data} concise />
+        ))}
+    </div>
+  </PortfolioSection>
+
+  <PortfolioSection
+    id="writing"
+    title="Technical writing"
+    description={featuredWriting.description}
+    link={{ href: "/writing/", label: "All writing" }}
+  >
+    {selectedWriting.length > 0 && <WritingList articles={selectedWriting} />}
+    {selectedSeries.length > 0 && <SeriesList collections={selectedSeries} />}
+    <FeaturedWriting entries={featuredWriting.entries} />
+  </PortfolioSection>
+
+  <PortfolioSection
+    id="teaching"
+    title="Teaching & mentoring"
+    link={{ href: "/teaching/", label: "Teaching and course materials" }}
+  >
+    <div class="entry-list">
+      {instruction.map(({ course, organization }) => (
+        <article class="entry">
+          <p class="metadata">{organization}</p>
+          <h3>
+            <a class="heading-link" href={`/teaching/#${course.id}`}>
+              {course.title}
+            </a>
+          </h3>
+          <p>{course.description}</p>
+        </article>
+      ))}
+      <article class="entry">
+        <h3>Mentoring</h3>
+        <p>{teaching.mentoring.description}</p>
+      </article>
+    </div>
+  </PortfolioSection>
+
+  {recentRole && (
+    <PortfolioSection
+      id="experience"
+      title="Industry experience"
+      link={{ href: "/about/#experience", label: "Experience and education" }}
+    >
+      <article class="entry">
+        <p class="metadata">{recentRole.organization}</p>
+        <h3>{recentRole.role}</h3>
+        <p>{recentRole.description}</p>
+      </article>
+    </PortfolioSection>
+  )}
+</PageLayout>
+
+<style>
+  .intro {
+    display: grid;
+    gap: var(--space-6);
+    align-items: center;
+    justify-items: start;
+    padding-block: clamp(var(--space-8), 6vw, var(--space-16));
+  }
+
+  .role {
+    color: var(--accent);
+    margin-block-end: var(--space-2);
+  }
+
+  h1 {
+    font-size: clamp(2.75rem, 2.05rem + 3.45vw, 5.25rem);
+    letter-spacing: -0.06em;
+    font-weight: 700;
+    line-height: 1;
+  }
+
+  .summary {
+    max-inline-size: 43ch;
+    margin-block: var(--space-4) var(--space-6);
+    color: var(--muted);
+    font-size: clamp(1.125rem, 1rem + 0.6vw, 1.45rem);
+    line-height: 1.44;
+  }
+
+  .intro-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-3);
+  }
+
+  .intro-links {
+    margin-block-start: var(--space-3);
+    font-size: var(--size-small);
+  }
+
+  .portrait {
+    inline-size: min(100%, 16rem);
+    margin: 0;
+    border: var(--border-style) var(--border);
+    background: var(--surface);
+  }
+
+  .portrait :global(img) {
+    display: block;
+    inline-size: 100%;
+    block-size: auto;
+  }
+
+  .focus-heading {
+    font-size: var(--size-body);
+    margin-block-end: var(--space-3);
+  }
+
+  .focus-list {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 12rem), 1fr));
+    gap: var(--space-6);
+  }
+
+  .focus-item {
+    border-block-start: var(--border-style) var(--border);
+    padding-block-start: var(--space-3);
+    display: grid;
+    align-content: start;
+    gap: var(--space-2);
+  }
+
+  .focus-item h4 {
+    margin: 0;
+    font-size: var(--size-body);
+    line-height: 1.25;
+  }
+
+  .focus-item p,
+  .focus-item a {
+    font-size: var(--size-small);
+  }
+
+  .focus-item p {
+    color: var(--muted);
+  }
+
+  @media (min-width: 48rem) {
+    .intro {
+      grid-template-columns: minmax(0, 1fr) minmax(12rem, 26%);
+      gap: clamp(var(--space-8), 5vw, var(--space-16));
+    }
+
+    .portrait {
+      inline-size: min(100%, 18rem);
+      justify-self: end;
+    }
+  }
+</style>

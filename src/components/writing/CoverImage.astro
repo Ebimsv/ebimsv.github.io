@@ -1,0 +1,31 @@
+---
+import { Image } from "astro:assets";
+import { loadCover } from "../../lib/writing/cover";
+import type { ArticleData } from "../../data/writing-schema";
+
+interface Props {
+  filePath?: string;
+  cover: NonNullable<ArticleData["coverImage"]>;
+}
+const { filePath, cover } = Astro.props;
+const image = await loadCover(filePath, cover);
+---
+
+<figure class="writing-cover">
+  <Image
+    src={image}
+    alt={cover.alt}
+    widths={[380, 720, 1080]
+      .filter((width) => width < image.width)
+      .concat(image.width)
+      .filter((width) => width <= 1080)}
+    sizes="(min-width: 48rem) 68ch, calc(100vw - 2rem)"
+    loading="lazy"
+    decoding="async"
+  />
+  {(cover.caption || cover.credit) && (
+    <figcaption>
+      {[cover.caption, cover.credit].filter(Boolean).join(" · ")}
+    </figcaption>
+  )}
+</figure>

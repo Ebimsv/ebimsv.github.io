@@ -1,0 +1,58 @@
+---
+import TextLink from "../../components/common/TextLink.astro";
+import PageHeading from "../../components/portfolio/PageHeading.astro";
+import PortfolioSection from "../../components/portfolio/PortfolioSection.astro";
+import ProjectSummary from "../../components/portfolio/ProjectSummary.astro";
+import { career, getPortfolio, teaching } from "../../data/portfolio";
+import { profile } from "../../data/profile";
+import PageLayout from "../../layouts/PageLayout.astro";
+
+const { projects } = await getPortfolio();
+const title = "Projects";
+const description =
+  "Engineering case studies and public repositories for language-model training, computer vision, and teaching.";
+---
+
+<PageLayout title={`${title} | ${profile.name}`} {description}>
+  <PageHeading {title} {description} />
+  <PortfolioSection id="engineering" title="Engineering projects">
+    {projects.map(({ data }) => (
+      <ProjectSummary project={data} />
+    ))}
+  </PortfolioSection>
+  <PortfolioSection
+    id="applied"
+    title="Applied systems"
+    link={{ href: "/about/#experience", label: "View industry experience" }}
+  >
+    <ul class="entry-list">
+      {career.experience
+        .slice(0, 3)
+        .map(({ id, organization, description }) => (
+          <li class="entry">
+            <h3>
+              <a class="heading-link" href={`/about/#${id}`}>
+                {organization}
+              </a>
+            </h3>
+            <p>{description}</p>
+          </li>
+        ))}
+    </ul>
+  </PortfolioSection>
+  <PortfolioSection id="educational" title="Educational repositories">
+    <ul class="entry-list">
+      {teaching.courses.map(({ id, title, description, repository }) => (
+        <li class="entry">
+          <h3>
+            <a class="heading-link" href={`/teaching/#${id}`}>
+              {title}
+            </a>
+          </h3>
+          <p>{description}</p>
+          <TextLink href={repository}>{title} repository</TextLink>
+        </li>
+      ))}
+    </ul>
+  </PortfolioSection>
+</PageLayout>

@@ -1,0 +1,23 @@
+<div class="theme-control" data-theme-control hidden>
+  <label class="visually-hidden" for="site-theme">
+    Color theme
+  </label>
+  <select id="site-theme" data-theme-select>
+    <option value="system">System</option>
+    <option value="light">Light</option>
+    <option value="dark">Dark</option>
+  </select>
+</div>
+
+<style>
+  select {
+    min-block-size: var(--target);
+    padding: 0 var(--space-2);
+    color: var(--text);
+    background: var(--surface);
+    border: var(--border-style) var(--control-border);
+    border-radius: var(--radius);
+    font: inherit;
+    font-size: var(--size-small);
+  }
+</style>

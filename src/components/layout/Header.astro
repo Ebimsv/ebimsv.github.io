@@ -1,0 +1,71 @@
+---
+import { site } from "../../data/site";
+import Container from "../common/Container.astro";
+import MobileNavigation from "./MobileNavigation.astro";
+import Navigation from "./Navigation.astro";
+import ThemeToggle from "./ThemeToggle.astro";
+---
+
+<header class="site-header" id="site-nav">
+  <Container class="header-row">
+    <a class="brand" href="/">
+      {site.name}
+    </a>
+    <div class="header-actions">
+      <div class="desktop-navigation">
+        <Navigation />
+      </div>
+      <ThemeToggle />
+      <div class="mobile-only">
+        <MobileNavigation />
+      </div>
+    </div>
+  </Container>
+</header>
+
+<style>
+  .site-header {
+    border-block-end: var(--border-style) var(--border);
+  }
+
+  .site-header :global(.header-row) {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--space-2) var(--space-4);
+    min-block-size: 4.5rem;
+    padding-block: var(--space-2);
+  }
+
+  .brand {
+    color: var(--text);
+    font-weight: 700;
+    text-decoration: none;
+    letter-spacing: -0.02em;
+  }
+
+  .brand:hover {
+    color: var(--accent);
+  }
+
+  .header-actions {
+    display: flex;
+    align-items: center;
+    gap: var(--space-2);
+  }
+
+  .desktop-navigation {
+    display: none;
+  }
+
+  @media (min-width: 64rem) {
+    .desktop-navigation {
+      display: block;
+    }
+
+    .mobile-only {
+      display: none;
+    }
+  }
+</style>
