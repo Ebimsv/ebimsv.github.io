@@ -1,6 +1,6 @@
 # Ebrahim Mousavi · Website
 
-An Astro website with static HTML, native browser controls, and file-based content. The development branch includes Home, About, Projects, Research, Teaching, CV, Contact, individual project case studies, and the technical writing platform. The GitHub Pages site continues to use the approved baseline on `main`.
+An Astro website with static HTML, native browser controls, and file-based content. The [production site](https://ebimsv.github.io/) includes Home, About, Projects, Research, Teaching, CV, Contact, case studies, and the technical writing platform.
 
 ## Local development
 
@@ -36,11 +36,11 @@ Open the localhost URL printed by Astro, typically `http://127.0.0.1:4321/`. To 
 - `src/styles/` contains the semantic CSS tokens and shared styles. `src/assets/` contains source assets transformed in the build.
 - `src/data/` owns profile, career, education, teaching, and featured writing data, plus validation and the legacy URL registry. `src/content/` holds project case studies and publication records.
 - `public/` contains stable legacy URL assets and public licenses. Existing CSS, JS, and the former README remain accessible at their original paths.
-- `tests/` covers contracts on source and static output. `.github/workflows/` contains checks and the disabled deployment template.
+- `tests/` covers contracts on source and static output. `.github/workflows/` contains pull-request checks, GitHub Pages deployment, and the disabled VPS template.
 
 ## Branch and deployment
 
-Develop on `feature/astro-redesign`. Pull requests and pushes to that branch run checks with read-only repository permissions. `deploy-pages.yml.disabled` is a future manual workflow restricted to `main` and has no effect in its current filename. Do not enable it or change Pages settings until deployment is approved. The standard build is non-indexable. The explicit release build emits an indexable artifact for eligible routes and never deploys it.
+`main` is the primary development and production branch. Start changes from its latest commit. `feature/astro-redesign` is retained as a backup of the redesign. GitHub Pages uses GitHub Actions. A push to `main` runs the quality gate and deploys only the validated `dist-release/` artifact if all checks pass. Manual dispatch is available for an authorized redeploy. The standard build in `dist/` is a non-indexable local preview.
 
 See the [foundation guide](docs/foundation.md) for design tokens, publishing contracts, compatibility, and the release gate. See the [portfolio guide](docs/portfolio.md) for content editing and relationship checks.
 
@@ -62,4 +62,4 @@ See the [VPS deployment guide](docs/vps-deployment.md), [custom domain setup](do
 
 For importing an authorized Medium export into the private writing workspace, see the [Medium migration guide](docs/medium-migration.md).
 
-See [project status](PROJECT_STATUS.md), [handoff](HANDOFF.md) and the [final development audit](docs/phase-9-audit.md) for the local baseline and the remaining release operations.
+See [project status](PROJECT_STATUS.md), [handoff](HANDOFF.md) and the [final development audit](docs/phase-9-audit.md) for the production workflow and future VPS migration.
