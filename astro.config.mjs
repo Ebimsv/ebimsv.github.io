@@ -12,24 +12,61 @@ import {
   restrictedMarkdown,
 } from "./src/lib/writing/markdown.ts";
 
+const studioOrigin = process.env.STUDIO_PREVIEW_ORIGIN;
+const studioPreview = /^http:\/\/127\.0\.0\.1:\d{4,5}$/.test(
+  studioOrigin ?? "",
+);
+
 export default defineConfig({
   site: getSiteOrigin(),
   output: "static",
   cacheDir: "./.astro/cache",
   vite: {
     cacheDir: ".astro/vite",
+    plugins: studioPreview
+      ? [
+          {
+            name: "studio-loopback-preview",
+            configureServer(server) {
+              server.middlewares.use((request, response, next) => {
+                const address = server.httpServer?.address();
+                if (
+                  (address &&
+                    typeof address === "object" &&
+                    request.headers.host !== `127.0.0.1:${address.port}`) ||
+                  request.headers["sec-fetch-site"] === "cross-site"
+                ) {
+                  response.statusCode = 403;
+                  response.end("Use the loopback preview URL.");
+                  return;
+                }
+                response.setHeader("Cache-Control", "no-store");
+                response.setHeader(
+                  "Content-Security-Policy",
+                  `frame-ancestors ${studioOrigin}`,
+                );
+                response.setHeader("Referrer-Policy", "no-referrer");
+                response.setHeader("X-Content-Type-Options", "nosniff");
+                next();
+              });
+            },
+          },
+        ]
+      : [],
     // The private preview symlinks dependencies. Allow only its checkout and
     // the static KaTeX assets Vite resolves through that symlink.
-    ...(previewWritingSlug && {
-      server: {
+    server: {
+      ...(previewWritingSlug && {
+        cors: false,
         fs: {
           allow: [
             process.cwd(),
             realpathSync(resolve("node_modules/katex/dist")),
           ],
         },
-      },
-    }),
+      }),
+      ...(studioPreview && { strictPort: true, cors: false }),
+    },
   },
   image: { layout: "constrained" },
   trailingSlash: "always",

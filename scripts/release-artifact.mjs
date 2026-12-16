@@ -5,7 +5,7 @@ import { parse } from "parse5";
 import { escapeXml } from "../src/lib/seo/policy.ts";
 
 const forbiddenPath =
-  /(^|\/)\.(?!well-known(?:\/|$))|^(?:CNAME|node_modules|private-drafts|tests?|fixtures|scripts|docs|src|server)(?:\/|$)|\.(?:map|log|tmp|ts|astro)$/i;
+  /(^|\/)\.(?!well-known(?:\/|$))|^(?:CNAME|node_modules|private-drafts|tests?|fixtures|scripts|docs|src|server|studio(?:\.(?:js|css|html))?|medium-inbox)(?:\/|$)|\.(?:map|log|tmp|ts|astro)$/i;
 const privateMaterial =
   /-----BEGIN (?:[A-Z]+ )*PRIVATE KEY-----|(?:github_pat_|gh[pousr]_)[a-z\d_]{30,}|(?:AKIA|ASIA)[A-Z\d]{16}|(?:\/home\/[^/\s]+|\/tmp)\/[^\s"'<>]*\/(?:\.preview-|\.local\/share\/ebimsv-writing)/;
 

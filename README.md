@@ -19,6 +19,7 @@ Open the localhost URL printed by Astro, typically `http://127.0.0.1:4321/`. To 
 | `npm run dev`           | Local Astro development server                                                       |
 | `npm run build`         | Non-indexable static preview in `dist/`                                              |
 | `npm run build:release` | Validate and write the indexable release candidate to `dist-release/`                |
+| `npm run studio`        | Run EBIMSV Studio on loopback for private authoring and Medium migration             |
 | `npm run preview`       | Serve the built artifact locally                                                     |
 | `npm run check`         | Astro and TypeScript diagnostics                                                     |
 | `npm run lint`          | ESLint on source and tests                                                           |
@@ -47,6 +48,8 @@ See the [release runbook](docs/release-checklist.md) and [SEO guide](docs/seo.md
 
 ## Publishing
 
+Run `npm run studio` and open [http://127.0.0.1:4310/](http://127.0.0.1:4310/) to edit private Markdown drafts, manage article metadata and media, preview with Astro, or review a Medium export. The panel shares the existing CLI workspace and stays outside the public build. See the [daily Studio guide in Persian](docs/studio-fa.md).
+
 Start with the [local authoring guide](docs/authoring-guide.md). It shows private drafting, Astro preview, validation, local publication and archiving. See the [publishing architecture](docs/writing.md) and [metadata reference](docs/article-schema.md) for route, search, series and schema details.
 
 ## Contact and custom domain
@@ -58,3 +61,5 @@ The Contact page uses the shared profile. By default it opens an email draft and
 See the [VPS deployment guide](docs/vps-deployment.md), [custom domain setup](docs/vps-domain-setup.md), and [private repository migration order](docs/private-repository-migration.md). Phase 7A templates remain disabled pending the approved cutover.
 
 For importing an authorized Medium export into the private writing workspace, see the [Medium migration guide](docs/medium-migration.md).
+
+See [project status](PROJECT_STATUS.md), [handoff](HANDOFF.md) and the [final development audit](docs/phase-9-audit.md) for the local baseline and the remaining release operations.

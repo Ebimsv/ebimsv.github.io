@@ -23,6 +23,13 @@ test("artifact checks reject symlinks, hidden source paths and private-key marke
       /Unexpected artifact path/,
     );
     await rm(link);
+    const studio = join(folder, "studio.js");
+    await writeFile(studio, "export {};");
+    await assert.rejects(
+      inspectArtifact(folder, productionOrigin, false),
+      /Unexpected artifact path: studio.js/,
+    );
+    await rm(studio);
     await writeFile(link, ["-----BEGIN ", "PRIVATE KEY-----"].join(""));
     await assert.rejects(
       inspectArtifact(folder, productionOrigin, false),
